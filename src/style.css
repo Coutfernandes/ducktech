@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fundos */
+  --color-duck-bg: #0A0A0A;      /* fundo da página */
+  --color-duck-card: #141413;    /* cards */
+  --color-duck-code: #0E0E0D;    /* janelas de código */
+
+  /* Cores da logo */
+  --color-duck-khaki: #B5AD7E;        /* cáqui do "TECH" */
+  --color-duck-khaki-light: #D6CE9C;  /* cáqui claro (ícones) */
+  --color-duck-khaki-tag: #C9C08D;    /* selos das seções */
+  --color-duck-yellow: #FFD21F;       /* amarelo do pato */
+
+  /* Textos */
+  --color-duck-muted: #9C9A90;  /* parágrafos */
+  --color-duck-soft: #CFCCC2;   /* textos de apoio */
+
+  /* Fontes */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-duck-bg text-white font-sans antialiased; }
