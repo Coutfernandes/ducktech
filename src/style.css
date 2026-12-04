@@ -105,9 +105,8 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   .arch-pulse { animation: arch-pulse 3s ease-out infinite; }
   .arch-pulse-2 { animation-delay: 1.5s; }
 
-  /* Barra de deploy e cursor da janela de código */
+  /* Barra de deploy da janela de código */
   .arch-bar { animation: arch-bar 3.2s ease-in-out infinite; }
-  .arch-caret { animation: arch-blink 1s steps(1) infinite; }
 }
 
 @keyframes arch-float { 50% { transform: translateY(-6px); } }
@@ -117,10 +116,9 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   to   { transform: scale(1.7); opacity: 0; }
 }
 @keyframes arch-bar   { 0% { width: 0; } 70%, 100% { width: 100%; } }
-@keyframes arch-blink { 50% { opacity: 0; } }
 
 /* Quem pediu ao sistema "menos movimento" vê tudo parado (barra cheia). */
 @media (prefers-reduced-motion: reduce) {
-  .arch-node, .arch-flow, .arch-pulse, .arch-bar, .arch-caret { animation: none; }
+  .arch-node, .arch-flow, .arch-pulse, .arch-bar { animation: none; }
   .arch-bar { width: 100%; }
 }

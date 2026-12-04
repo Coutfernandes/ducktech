@@ -29,7 +29,7 @@ npm run preview    # testa a build localmente
 index.html              # página inteira (seções em ordem)
 vite.config.js          # plugin @tailwindcss/vite
 public/img/duck-head.png      # cabeça do pato (navbar, rodapé, centro do mapa, favicon)
-public/img/duck-mascote.png   # pato de boné sentado sobre o logo (card de contato; 480px, fundo preto, usa mix-blend-lighten)
+public/img/duck-mascote.png   # pato de boné com notebook sentado sobre o logo (card de contato; 480px, fundo preto, usa mix-blend-lighten)
 src/style.css           # @import "tailwindcss" + @theme (tokens) + @layer components
 src/main.js             # links do WhatsApp (data-wa) + inicialização dos módulos
 src/hero-sphere.js      # esfera de partículas do hero (Canvas 2D)
@@ -77,7 +77,7 @@ WhatsApp: todo botão de ação é `<a href="https://wa.me/5592991902330" target
   - Área de ~400px de altura, **sem fundo pontilhado**. Centro: cabeça do pato num círculo `104px` (`bg-duck-bg`, borda `duck-khaki`, glow) com 2 anéis pulsando (scale .8→1.7, fade, 3s, defasados 1.5s).
   - 4 módulos posicionados nos cantos (18%/82% x 21%/79%), flutuando ±6px (6s, alternados): Interface (React • Next.js), API & regras (Node.js • TypeScript), Dados (PostgreSQL), Monitoramento (Logs e alertas). Cada um: ícone 32px com borda cáqui, título 14px, subtítulo 11px.
   - Um `<svg>` decorativo atrás com 4 curvas Bézier dos módulos ao centro, `stroke-dasharray 4 7` animado (dados "trafegando"; as de baixo em sentido inverso).
-  - Abaixo, janela de código `duck-tech / projeto.ts` (3 bolinhas cinza, `bg-duck-code`): `01 const site = DuckTech()`, `02 buildSolution("web")`, `03 design + code`, `04 deploy` + barra de progresso cáqui enchendo em loop + cursor piscando.
+  - Abaixo, janela de código `duck-tech / projeto.ts` (3 bolinhas cinza, `bg-duck-code`): `01 const site = DuckTech()`, `02 buildSolution("web")`, `03 design + code`, `04 deploy` + barra de progresso cáqui enchendo em loop. **Sem cursor piscando** (removido a pedido).
   - Keyframes em `@layer`/CSS próprio; desativar com `prefers-reduced-motion`.
 - Abaixo: grid de 3 cards (01 Inovação, 02 Tecnologia, 03 Conexão) com número em `duck-khaki-tag`.
 
@@ -90,5 +90,5 @@ WhatsApp: todo botão de ação é `<a href="https://wa.me/5592991902330" target
 - Como trabalhamos: cabeçalho + 3 etapas (01 Briefing e descoberta, 02 Design e desenvolvimento, 03 Entrega e suporte), círculo numerado 56px com borda cáqui, **alinhadas à esquerda**, ligadas por uma linha horizontal sutil (gradiente cáqui) do centro do primeiro ao centro do último círculo (some no celular). Botão `.btn-khaki` "Começar um projeto" à esquerda.
 
 ### Parte 6 — Contato + Rodapé
-- Card de contato no **estilo janela de código**, `max-w-[1040px]` centralizado: barra `duck-tech / contato.ts` com 3 bolinhas; corpo em 2 colunas (texto | mascote 240px encostado na base). Sem a linha "01 // vamos começar". H2 "Sua próxima ideia merece sair do papel." com cursor piscando no fim, parágrafo, botões "Começar um projeto" (primário) e "Falar com a equipe" (secundário), e `contato: (92) 99190-2330` em mono.
+- Card de contato no **estilo janela de código**, `max-w-[1040px]` centralizado: barra `duck-tech / contato.ts` com 3 bolinhas; corpo em 2 colunas (texto | mascote 240px (pato com notebook) encostado na base). Sem a linha "01 // vamos começar". H2 "Sua próxima ideia merece sair do papel." (**sem cursor piscando**), parágrafo, botões "Começar um projeto" (primário) e "Falar com a equipe" (secundário), e `contato: (92) 99190-2330` em mono.
 - Rodapé 4 colunas: DUCK TECH (pato + descrição), NAVEGAÇÃO, SERVIÇOS, CONTATO ((92) 99190-2330, Brasil). Linha inferior: `© 2026 Duck Tech. Todos os direitos reservados.` | `Privacidade | Termos | Feito com tecnologia e identidade.`
