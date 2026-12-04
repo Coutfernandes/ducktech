@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Confere se o GitHub Pages está ligado (Settings → Pages → Source: GitHub Actions)
+      # e prepara o deploy. Se não estiver, falha logo aqui com uma mensagem clara.
+      - uses: actions/configure-pages@v5
       - run: npm ci          # instala exatamente as versões do package-lock.json
       - run: npm run build   # gera a pasta dist/
       - uses: actions/upload-pages-artifact@v3
