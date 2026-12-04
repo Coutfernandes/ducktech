@@ -37,6 +37,33 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
     @apply text-sm font-medium text-duck-muted transition-colors hover:text-white;
   }
 
+  /* ---------- Sistemas: lista com check ---------- */
+  .check-list { @apply flex flex-col gap-3.5; }
+  .check-list li {
+    @apply flex items-center gap-3 text-[15px] text-[#E2DFD5];
+  }
+  /* O ícone de check vem do CSS (::before), para não repetir o SVG em cada item.
+     O SVG está embutido como "data URI" (o arquivo inteiro dentro da url). */
+  .check-list li::before {
+    content: "";
+    @apply size-[18px] shrink-0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='9' cy='9' r='8' stroke='rgba(181,173,126,0.55)' stroke-width='1.2'/%3E%3Cpath d='M5.5 9.2l2.3 2.3 4.7-4.9' stroke='%23D6CE9C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* ---------- Serviços: card, ícone, tags e link ---------- */
+  .service-card {
+    @apply flex h-full flex-col gap-4 rounded-[14px] border border-white/8 bg-duck-card p-8;
+  }
+  .service-icon {
+    @apply inline-flex size-11 items-center justify-center rounded-[10px] border border-white/12 bg-white/3 text-white;
+  }
+  .service-tag {
+    @apply rounded-md border border-white/8 bg-white/4 px-[11px] py-[5px] text-xs text-[#B3B0A5];
+  }
+  .more-link {
+    @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-sm font-semibold text-duck-soft;
+  }
+
   /* ---------- Mapa da arquitetura (seção Sobre) ---------- */
 
   /* Módulo flutuando. A centralização usa a propriedade `translate`
