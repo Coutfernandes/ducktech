@@ -81,6 +81,14 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
            bg-duck-card text-[15px] font-bold shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
   }
 
+  /* ---------- Rodapé ---------- */
+  .footer-title {
+    @apply pb-1 text-xs font-bold tracking-[0.14em];
+  }
+  .footer-link {
+    @apply self-start text-sm text-duck-muted transition-colors hover:text-white;
+  }
+
   /* ---------- Mapa da arquitetura (seção Sobre) ---------- */
 
   /* Módulo flutuando. A centralização usa a propriedade `translate`

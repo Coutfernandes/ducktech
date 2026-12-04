@@ -29,7 +29,7 @@ npm run preview    # testa a build localmente
 index.html              # página inteira (seções em ordem)
 vite.config.js          # plugin @tailwindcss/vite
 public/img/duck-head.png      # cabeça do pato (navbar, rodapé, centro do mapa, favicon)
-public/img/duck-mascote.png   # pato sentado com notebook (card de contato)
+public/img/duck-mascote.png   # pato de boné sentado sobre o logo (card de contato; 480px, fundo preto, usa mix-blend-lighten)
 src/style.css           # @import "tailwindcss" + @theme (tokens) + @layer components
 src/main.js             # links do WhatsApp (data-wa) + inicialização dos módulos
 src/hero-sphere.js      # esfera de partículas do hero (Canvas 2D)
@@ -65,7 +65,7 @@ WhatsApp: todo botão de ação é `<a href="https://wa.me/5592991902330" target
 - [x] **Parte 3** — Sobre (`#sobre`) com mapa animado da arquitetura
 - [x] **Parte 4** — Sistemas & Soluções (`#sistemas`) e Serviços (`#servicos`)
 - [x] **Parte 5** — Diferenciais (`#diferenciais`) e Como trabalhamos (`#como-funciona`)
-- [ ] **Parte 6** — Card de contato (`#contato`) e rodapé
+- [x] **Parte 6** — Card de contato (`#contato`) e rodapé
 - [ ] **Parte 7** — Revisão responsiva (avaliar menu hambúrguer no celular), acessibilidade, SEO básico (meta description, Open Graph), build e deploy (Vercel ou GitHub Pages)
 
 ## Especificação das partes restantes (detalhes exatos no protótipo)
