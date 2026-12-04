@@ -64,7 +64,7 @@ WhatsApp: todo botão de ação é `<a href="https://wa.me/5592991902330" target
 - [x] **Parte 2** — Navbar fixa (pato + "DUCK **TECH**" + links + botão) e Hero ("Sua ideia tem propósito. Nós a tornamos tecnologia." + esfera de partículas em `src/hero-sphere.js`)
 - [x] **Parte 3** — Sobre (`#sobre`) com mapa animado da arquitetura
 - [x] **Parte 4** — Sistemas & Soluções (`#sistemas`) e Serviços (`#servicos`)
-- [ ] **Parte 5** — Diferenciais (`#diferenciais`) e Como trabalhamos (`#como-funciona`)
+- [x] **Parte 5** — Diferenciais (`#diferenciais`) e Como trabalhamos (`#como-funciona`)
 - [ ] **Parte 6** — Card de contato (`#contato`) e rodapé
 - [ ] **Parte 7** — Revisão responsiva (avaliar menu hambúrguer no celular), acessibilidade, SEO básico (meta description, Open Graph), build e deploy (Vercel ou GitHub Pages)
 

@@ -64,6 +64,23 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
     @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-sm font-semibold text-duck-soft;
   }
 
+  /* ---------- Diferenciais: card com ícone à esquerda ---------- */
+  .feature-card {
+    @apply flex h-full items-start gap-5 rounded-[14px] border border-white/8 bg-duck-card p-8;
+  }
+  .feature-icon {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-white/12 text-duck-khaki-light;
+  }
+
+  /* ---------- Como trabalhamos: etapas ---------- */
+  .step {
+    @apply flex h-full flex-col items-start gap-4 pr-3;
+  }
+  .step-number {
+    @apply inline-flex size-14 items-center justify-center rounded-full border border-duck-khaki/50
+           bg-duck-card text-[15px] font-bold shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
+  }
+
   /* ---------- Mapa da arquitetura (seção Sobre) ---------- */
 
   /* Módulo flutuando. A centralização usa a propriedade `translate`
