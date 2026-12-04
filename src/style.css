@@ -23,3 +23,17 @@
 
 html { scroll-behavior: smooth; }
 body { @apply bg-duck-bg text-white font-sans antialiased; }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-[22px]
+           text-sm font-semibold whitespace-nowrap;
+  }
+  .btn-primary   { @apply bg-white text-duck-bg; }
+  .btn-khaki     { @apply bg-duck-khaki text-duck-bg; }
+  .btn-secondary { @apply border border-white/12 bg-white/4 text-white; }
+
+  .nav-link {
+    @apply text-sm font-medium text-duck-muted transition-colors hover:text-white;
+  }
+}

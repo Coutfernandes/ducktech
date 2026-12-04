@@ -10,10 +10,66 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <main class="min-h-screen flex items-center justify-center gap-4">
-      <img src="/img/duck-head.png" alt="" class="size-16" />
-      <h1 class="text-4xl font-bold">DUCK <span class="text-duck-khaki">TECH</span></h1>
-    </main>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+  <!-- ========== NAVBAR ========== -->
+  <header class="sticky top-0 z-20 border-b border-white/6 bg-duck-bg/85 backdrop-blur-md">
+    <nav aria-label="Principal" class="mx-auto flex h-18 max-w-[1240px] items-center justify-between gap-6 px-6">
+      <a href="#inicio" class="flex items-center gap-2.5">
+        <img src="/img/duck-head.png" alt="" class="size-11" />
+        <span class="text-[17px] font-extrabold tracking-[0.12em]">
+          DUCK <span class="text-duck-khaki">TECH</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-8 lg:flex">
+        <li><a class="nav-link" href="#inicio">Início</a></li>
+        <li><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li><a class="nav-link" href="#sistemas">Sistemas</a></li>
+        <li><a class="nav-link" href="#servicos">Serviços</a></li>
+        <li><a class="nav-link" href="#diferenciais">Diferenciais</a></li>
+        <li><a class="nav-link" href="#como-funciona">Como funciona</a></li>
+      </ul>
+
+      <a class="btn btn-secondary" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+         data-wa="Olá, equipe Duck Tech! Gostaria de solicitar um orçamento.">
+        Solicitar orçamento
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="mx-auto max-w-[1240px] px-6 pt-22 pb-6">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+        <div class="flex flex-col gap-7">
+          <h1 class="text-[38px] leading-[1.1] font-bold tracking-[-0.03em] lg:text-[50px]">
+            Sua ideia tem propósito. Nós a tornamos tecnologia.
+          </h1>
+          <p class="max-w-[540px] text-lg leading-[1.65] text-duck-muted">
+            A Duck Tech desenvolve sites, plataformas e sistemas web que unem estratégia, design e
+            tecnologia para impulsionar o seu negócio no ambiente digital.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a class="btn btn-primary" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+               data-wa="Olá, equipe Duck Tech! Vim pelo site e gostaria de solicitar um orçamento para o meu projeto.">
+              Solicitar orçamento
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+               data-wa="Olá, equipe Duck Tech! Gostaria de conhecer melhor os serviços de vocês.">
+              Conhecer nossos serviços
+            </a>
+          </div>
+        </div>
+
+        <div class="relative h-[360px] lg:h-[520px]">
+          <canvas id="hero-sphere" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
