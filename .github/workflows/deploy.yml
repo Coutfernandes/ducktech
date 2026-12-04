@@ -1,0 +1,44 @@
+# Publica o site no GitHub Pages a cada push na branch main.
+# Também dá para rodar à mão na aba "Actions" do GitHub (workflow_dispatch).
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permissões mínimas que o GitHub Pages precisa.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se dois deploys começarem juntos, só o mais recente segue.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci          # instala exatamente as versões do package-lock.json
+      - run: npm run build   # gera a pasta dist/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

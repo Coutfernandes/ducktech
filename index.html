@@ -3,16 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Duck Tech — Soluções digitais</title>
+    <title>Duck Tech — Sites, plataformas e sistemas web</title>
+    <!-- SEO: texto que aparece embaixo do título nos resultados do Google -->
+    <meta name="description" content="A Duck Tech desenvolve sites, landing pages, plataformas SaaS e sistemas web sob medida, unindo estratégia, design e tecnologia para impulsionar o seu negócio." />
+    <!-- Open Graph: prévia do link no WhatsApp, Instagram, LinkedIn etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Duck Tech" />
+    <meta property="og:title" content="Duck Tech — Sites, plataformas e sistemas web" />
+    <meta property="og:description" content="Sua ideia tem propósito. Nós a tornamos tecnologia. Sites, plataformas e sistemas web sob medida." />
+    <!-- Cor da barra do navegador no celular -->
+    <meta name="theme-color" content="#0A0A0A" />
     <link rel="icon" href="/img/duck-head.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
+  <!-- Atalho para quem navega pelo teclado: só aparece ao apertar Tab -->
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
   <!-- ========== NAVBAR ========== -->
   <header class="sticky top-0 z-20 border-b border-white/6 bg-duck-bg/85 backdrop-blur-md">
-    <nav aria-label="Principal" class="mx-auto flex h-18 max-w-310 items-center justify-between gap-6 px-6">
+    <nav aria-label="Principal" class="relative mx-auto flex h-18 max-w-310 items-center justify-between gap-6 px-6">
       <a href="#inicio" class="flex items-center gap-2.5">
         <img src="/img/duck-head.png" alt="" class="size-11" />
         <span class="text-[17px] font-extrabold tracking-[0.12em]">
@@ -29,14 +42,41 @@
         <li><a class="nav-link" href="#como-funciona">Como funciona</a></li>
       </ul>
 
-      <a class="btn btn-secondary" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
-         data-wa="Olá, equipe Duck Tech! Gostaria de solicitar um orçamento.">
-        Solicitar orçamento
-      </a>
+      <div class="flex items-center gap-3">
+        <!-- No celular bem estreito o botão vai para dentro do menu (cabe logo + ☰) -->
+        <a class="btn btn-secondary hidden sm:inline-flex" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+           data-wa="Olá, equipe Duck Tech! Gostaria de solicitar um orçamento.">
+          Solicitar orçamento
+        </a>
+
+        <!-- Botão do menu (só abaixo de lg). aria-expanded diz ao leitor de tela se está aberto. -->
+        <button type="button" id="menu-toggle" class="menu-toggle lg:hidden"
+                aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+          <svg class="menu-icon-open" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="menu-icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Painel do menu no celular. O atributo `hidden` esconde; o JS tira/põe. -->
+      <div id="mobile-menu" class="absolute inset-x-0 top-full border-b border-white/6 bg-duck-bg px-6 pt-2 pb-6 lg:hidden" hidden>
+        <ul class="flex flex-col">
+          <li><a class="mobile-link" href="#inicio">Início</a></li>
+          <li><a class="mobile-link" href="#sobre">Sobre</a></li>
+          <li><a class="mobile-link" href="#sistemas">Sistemas</a></li>
+          <li><a class="mobile-link" href="#servicos">Serviços</a></li>
+          <li><a class="mobile-link" href="#diferenciais">Diferenciais</a></li>
+          <li><a class="mobile-link" href="#como-funciona">Como funciona</a></li>
+          <li><a class="mobile-link" href="#contato">Contato</a></li>
+        </ul>
+        <a class="btn btn-primary mt-5 w-full sm:hidden" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+           data-wa="Olá, equipe Duck Tech! Gostaria de solicitar um orçamento.">
+          Solicitar orçamento
+        </a>
+      </div>
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo">
     <!-- ========== HERO ========== -->
     <section id="inicio" class="mx-auto max-w-310 px-6 pt-22 pb-6">
       <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
@@ -577,13 +617,7 @@
 
     <div class="mx-auto flex max-w-310 flex-wrap justify-between gap-4 border-t border-white/6 p-6 text-[13px] text-duck-muted">
       <span>© 2026 Duck Tech. Todos os direitos reservados.</span>
-      <span class="flex flex-wrap gap-2.5">
-        <a class="transition-colors hover:text-white" href="#">Privacidade</a>
-        <span aria-hidden="true">|</span>
-        <a class="transition-colors hover:text-white" href="#">Termos</a>
-        <span aria-hidden="true">|</span>
-        <span>Feito com tecnologia e identidade.</span>
-      </span>
+      <span>Feito com tecnologia e identidade.</span>
     </div>
   </footer>
 

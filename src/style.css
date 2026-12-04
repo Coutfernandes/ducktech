@@ -24,6 +24,19 @@
 html { scroll-behavior: smooth; }
 body { @apply bg-duck-bg text-white font-sans antialiased; }
 
+/* Acessibilidade: contorno cáqui em tudo que recebe foco pelo teclado (Tab).
+   :focus-visible só aparece no teclado, não ao clicar com o mouse. */
+:focus-visible {
+  outline: 2px solid var(--color-duck-khaki-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Sem rolagem suave para quem pediu menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 @layer components {
   .btn {
     @apply inline-flex min-h-11.5 items-center justify-center gap-2 rounded-lg px-5.5
@@ -79,6 +92,24 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   .step-number {
     @apply inline-flex size-14 items-center justify-center rounded-full border border-duck-khaki/50
            bg-duck-card text-[15px] font-bold shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
+  }
+
+  /* ---------- Atalho "Pular para o conteúdo" ---------- */
+  /* Fica fora da tela e aparece no topo quando recebe foco (1º Tab da página). */
+  .skip-link {
+    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-duck-bg focus:translate-y-0;
+  }
+
+  /* ---------- Menu do celular ---------- */
+  .menu-toggle {
+    @apply inline-flex size-11 items-center justify-center rounded-lg border border-white/12 bg-white/4 text-white;
+  }
+  /* Troca ☰ por ✕ conforme o aria-expanded que o JS atualiza. */
+  .menu-toggle[aria-expanded="true"] .menu-icon-open,
+  .menu-toggle[aria-expanded="false"] .menu-icon-close { display: none; }
+
+  .mobile-link {
+    @apply block border-b border-white/6 py-3.5 text-[15px] font-medium text-duck-soft transition-colors hover:text-white;
   }
 
   /* ---------- Rodapé ---------- */
