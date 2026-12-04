@@ -12,7 +12,7 @@
   <body>
   <!-- ========== NAVBAR ========== -->
   <header class="sticky top-0 z-20 border-b border-white/6 bg-duck-bg/85 backdrop-blur-md">
-    <nav aria-label="Principal" class="mx-auto flex h-18 max-w-[1240px] items-center justify-between gap-6 px-6">
+    <nav aria-label="Principal" class="mx-auto flex h-18 max-w-310 items-center justify-between gap-6 px-6">
       <a href="#inicio" class="flex items-center gap-2.5">
         <img src="/img/duck-head.png" alt="" class="size-11" />
         <span class="text-[17px] font-extrabold tracking-[0.12em]">
@@ -38,13 +38,13 @@
 
   <main>
     <!-- ========== HERO ========== -->
-    <section id="inicio" class="mx-auto max-w-[1240px] px-6 pt-22 pb-6">
+    <section id="inicio" class="mx-auto max-w-310 px-6 pt-22 pb-6">
       <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
         <div class="flex flex-col gap-7">
           <h1 class="text-[38px] leading-[1.1] font-bold tracking-[-0.03em] lg:text-[50px]">
             Sua ideia tem propósito. Nós a tornamos tecnologia.
           </h1>
-          <p class="max-w-[540px] text-lg leading-[1.65] text-duck-muted">
+          <p class="max-w-135 text-lg leading-[1.65] text-duck-muted">
             A Duck Tech desenvolve sites, plataformas e sistemas web que unem estratégia, design e
             tecnologia para impulsionar o seu negócio no ambiente digital.
           </p>
@@ -63,18 +63,18 @@
           </div>
         </div>
 
-        <div class="relative h-[360px] lg:h-[520px]">
+        <div class="relative h-90 lg:h-130">
           <canvas id="hero-sphere" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
         </div>
       </div>
     </section>
 
     <!-- ========== SOBRE ========== -->
-    <section id="sobre" class="mx-auto max-w-[1240px] scroll-mt-18 px-6 pt-24 pb-12">
+    <section id="sobre" class="mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
       <div class="grid items-center gap-14 lg:grid-cols-2">
 
         <!-- Coluna esquerda: texto -->
-        <div class="flex flex-col gap-[22px]">
+        <div class="flex flex-col gap-5.5">
           <span class="text-xs font-semibold tracking-[0.16em] text-duck-khaki-tag">SOBRE A DUCK TECH</span>
           <h2 class="text-[28px] leading-[1.2] font-bold tracking-[-0.025em] lg:text-[34px]">
             Tecnologia com propósito, design com identidade.
@@ -96,7 +96,7 @@
         <div class="flex flex-col gap-3.5">
           <span class="font-mono text-xs text-duck-muted">~/duck-tech/<span class="text-duck-khaki-light">arquitetura</span></span>
 
-          <div class="relative h-[340px] overflow-hidden sm:h-[400px]">
+          <div class="relative h-85 overflow-hidden sm:h-100">
             <!-- Curvas dos módulos até o centro (decorativas) -->
             <svg viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true" class="absolute inset-0 size-full">
               <g fill="none" stroke="rgba(181,173,126,0.55)" stroke-width="1.2">
@@ -111,7 +111,7 @@
             <div class="absolute top-1/2 left-1/2 flex size-32 -translate-1/2 items-center justify-center" aria-hidden="true">
               <span class="arch-pulse absolute inset-0 rounded-full border border-duck-khaki/50"></span>
               <span class="arch-pulse arch-pulse-2 absolute inset-0 rounded-full border border-duck-khaki/50"></span>
-              <span class="relative flex size-[104px] items-center justify-center rounded-full border border-duck-khaki bg-duck-bg shadow-[0_0_40px_-8px_rgba(181,173,126,0.55)]">
+              <span class="relative flex size-26 items-center justify-center rounded-full border border-duck-khaki bg-duck-bg shadow-[0_0_40px_-8px_rgba(181,173,126,0.55)]">
                 <img src="/img/duck-head.png" alt="" class="size-18" />
               </span>
             </div>
@@ -172,10 +172,10 @@
               <span><span class="text-[#85837A]">03 </span>design <span class="text-duck-muted">+</span> code</span>
               <span class="flex items-center gap-2.5">
                 <span><span class="text-[#85837A]">04 </span><span class="text-[#E8A49A]">deploy</span></span>
-                <span class="relative h-1 max-w-[200px] flex-1 overflow-hidden rounded bg-white/8">
+                <span class="relative h-1 max-w-50 flex-1 overflow-hidden rounded bg-white/8">
                   <span class="arch-bar absolute inset-y-0 left-0 rounded bg-duck-khaki"></span>
                 </span>
-                <span class="arch-caret h-3.5 w-[7px] bg-duck-khaki-light"></span>
+                <span class="arch-caret h-3.5 w-1.75 bg-duck-khaki-light"></span>
               </span>
             </div>
           </div>
@@ -203,8 +203,8 @@
     </section>
 
     <!-- ========== SISTEMAS & SOLUÇÕES ========== -->
-    <section id="sistemas" class="mx-auto max-w-[1240px] scroll-mt-18 px-6 pt-24 pb-12">
-      <div class="mb-14 flex max-w-[720px] flex-col gap-4">
+    <section id="sistemas" class="mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
+      <div class="mb-14 flex max-w-180 flex-col gap-4">
         <span class="text-xs font-semibold tracking-[0.16em] text-duck-khaki-tag">SISTEMAS &amp; SOLUÇÕES</span>
         <h2 class="text-[28px] leading-[1.2] font-bold tracking-[-0.025em] lg:text-[34px]">
           Sistemas desenvolvidos para a sua operação.
@@ -276,8 +276,8 @@
     </section>
 
     <!-- ========== SERVIÇOS ========== -->
-    <section id="servicos" class="mx-auto max-w-[1240px] scroll-mt-18 px-6 pt-24 pb-12">
-      <div class="mb-14 flex max-w-[720px] flex-col gap-4">
+    <section id="servicos" class="mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
+      <div class="mb-14 flex max-w-180 flex-col gap-4">
         <span class="text-xs font-semibold tracking-[0.16em] text-duck-khaki-tag">SERVIÇOS</span>
         <h2 class="text-[28px] leading-[1.2] font-bold tracking-[-0.025em] lg:text-[34px]">
           Transformamos necessidades em soluções digitais.
