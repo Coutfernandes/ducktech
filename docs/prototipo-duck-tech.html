@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Duck Tech — Landing Page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+*{box-sizing:border-box}
+a{color:#9C9A90;text-decoration:none}a:hover{color:#FFFFFF}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+.btn-primary{background:#FFFFFF;color:#0A0A0A}
+.btn-primary:hover{color:#0A0A0A}
+.btn-indigo{background:#B5AD7E;color:#0A0A0A}
+.btn-indigo:hover{color:#0A0A0A}
+.btn-secondary{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#FFFFFF}
+.btn-secondary:hover{color:#FFFFFF}
+.arch-map{background:transparent}
+.arch-node{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0A0A0A;border:1px solid rgba(255,255,255,.12);border-radius:10px;white-space:nowrap;animation:archFloat 6s ease-in-out infinite}
+.arch-node:nth-of-type(odd){animation-delay:-3s}
+.arch-ico{width:32px;height:32px;border-radius:8px;border:1px solid rgba(181,173,126,.35);color:#D6CE9C;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.arch-flow{stroke-dasharray:4 7;animation:archDash 1.6s linear infinite}
+.arch-flow-rev{animation-direction:reverse}
+.arch-pulse{animation:archPulse 3s ease-out infinite}
+.arch-pulse-2{animation-delay:1.5s}
+.arch-bar{animation:archBar 3.2s ease-in-out infinite}
+.arch-caret{animation:archBlink 1s steps(1) infinite}
+@keyframes archDash{to{stroke-dashoffset:-22}}
+@keyframes archPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes archFloat{0%,100%{margin-top:0}50%{margin-top:-6px}}
+@keyframes archBar{0%{width:0}70%,100%{width:100%}}
+@keyframes archBlink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.arch-flow,.arch-pulse,.arch-node,.arch-bar,.arch-caret{animation:none}.arch-bar{width:100%}}
+@media (max-width: 560px){.arch-node{padding:8px 10px;gap:8px}.arch-ico{display:none}.arch-map{height:340px !important}}
+.nav-link{color:#9C9A90;font-size:14px;font-weight:500;transition:color .2s}
+.nav-link:hover{color:#FFFFFF}
+.card{transition:border-color .25s cubic-bezier(.2,.8,.2,1),transform .25s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-2px)}
+.card:not(.feat):hover{border-color:rgba(255,255,255,.16) !important}
+.tech{color:#9C9A90;transition:color .2s}
+.tech:hover{color:#FFFFFF}
+.more{color:#CFCCC2;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.more:hover{color:#CFCCC2}
+@media (max-width: 960px){
+ .hero{grid-template-columns:1fr !important}
+ .g2,.g3,.g4{grid-template-columns:1fr !important}
+ .navlinks{display:none !important}
+ .foot{grid-template-columns:1fr 1fr !important}
+ .steps-line{display:none !important}
+ .h1{font-size:38px !important}
+ .h2{font-size:28px !important}
+ .commit{flex-direction:column !important;align-items:flex-start !important}
+}
+@media (max-width: 560px){ .foot{grid-template-columns:1fr !important} .cta-row{flex-direction:column !important;align-items:stretch !important} }
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; background: #0A0A0A; color: #FFFFFF; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+
+<!-- 1. NAVBAR -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(10,10,10,0.84); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06)">
+<nav aria-label="Principal" style="max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#inicio" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<img src="/_blob/54b0292f5c01994f3aadca3627556406" alt="" style="width: 44px; height: 44px; display: block">
+<span style="font-weight: 800; font-size: 17px; letter-spacing: 0.12em">DUCK <span style="color: #B5AD7E">TECH</span></span>
+</a>
+<div class="navlinks" style="display: flex; gap: 32px; align-items: center">
+<a class="nav-link" href="#inicio">Início</a>
+<a class="nav-link" href="#sobre">Sobre</a>
+<a class="nav-link" href="#sistemas">Sistemas</a>
+<a class="nav-link" href="#servicos">Serviços</a>
+<a class="nav-link" href="#diferenciais">Diferenciais</a>
+<a class="nav-link" href="#como-funciona">Como funciona</a>
+</div>
+<a class="btn btn-secondary" href="{{ wa.navOrcamento }}" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 18px">Solicitar orçamento</a>
+</nav>
+</header>
+
+<!-- 2. HERO -->
+<section id="inicio" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 24px">
+<div class="hero" style="display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<h1 class="h1" style="margin: 0; font-size: 50px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF">Sua ideia tem propósito. Nós a tornamos tecnologia.</h1>
+<p style="margin: 0; max-width: 540px; font-size: 18px; line-height: 1.65; color: #9C9A90">A Duck Tech desenvolve sites, plataformas e sistemas web que unem estratégia, design e tecnologia para impulsionar o seu negócio no ambiente digital.</p>
+<div class="cta-row" style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 4px">
+<a class="btn btn-primary" href="{{ wa.heroOrcamento }}" target="_blank" rel="noopener">Solicitar orçamento <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a class="btn btn-secondary" href="{{ wa.heroServicos }}" target="_blank" rel="noopener">Conhecer nossos serviços</a>
+</div>
+</div>
+<div style="position: relative; height: 520px; border-radius: 20px; overflow: hidden">
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+</div>
+</section>
+
+<!-- 4. SOBRE -->
+<section id="sobre" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 48px">
+<div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #C9C08D">SOBRE A DUCK TECH</span>
+<h2 class="h2" style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em">Tecnologia com propósito, design com identidade.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.75; color: #9C9A90">Fundada em 2026 por Matheus Fernandes e seu irmão Marcos Fernandes, a Duck Tech nasceu com o propósito de transformar ideias em soluções digitais. Desenvolvemos sites, plataformas e sistemas web que conectam tecnologia, criatividade e estratégia para ajudar negócios a crescerem no ambiente digital.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; font-size: 13px; color: #CFCCC2">Soluções 100% personalizadas</span>
+<span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; font-size: 13px; color: #CFCCC2">Acompanhamento próximo</span>
+<span style="padding: 8px 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; font-size: 13px; color: #CFCCC2">Foco em resultado</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9C9A90">~/duck-tech/<span style="color: #D6CE9C">arquitetura</span></span></div>
+<div class="arch-map" style="position: relative; height: 400px; border-radius: 16px; overflow: hidden">
+<svg viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path class="arch-flow" d="M101 84 C 180 84, 200 200, 280 200" stroke="rgba(181,173,126,0.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path class="arch-flow" d="M459 84 C 380 84, 360 200, 280 200" stroke="rgba(181,173,126,0.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path class="arch-flow arch-flow-rev" d="M101 316 C 180 316, 200 200, 280 200" stroke="rgba(181,173,126,0.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"></path>
+<path class="arch-flow arch-flow-rev" d="M459 316 C 380 316, 360 200, 280 200" stroke="rgba(181,173,126,0.55)" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"></path>
+</svg>
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 128px; height: 128px; display: flex; align-items: center; justify-content: center">
+<span class="arch-pulse" style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(181,173,126,0.5)"></span>
+<span class="arch-pulse arch-pulse-2" style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(181,173,126,0.5)"></span>
+<span style="position: relative; width: 104px; height: 104px; border-radius: 50%; background: #0A0A0A; border: 1px solid #B5AD7E; box-shadow: 0 0 40px -8px rgba(181,173,126,0.55); display: flex; align-items: center; justify-content: center">
+<img src="/_blob/54b0292f5c01994f3aadca3627556406" alt="" style="width: 72px; height: 72px; display: block">
+</span>
+</div>
+<div class="arch-node" style="position: absolute; left: 18%; top: 21%; transform: translate(-50%, -50%)"><span class="arch-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 4.5h15v11h-15zM2.5 7.5h15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px; color: #FFFFFF">Interface</span><span style="font-size: 11px; color: #9C9A90">React • Next.js</span></span></div>
+<div class="arch-node" style="position: absolute; left: 82%; top: 21%; transform: translate(-50%, -50%)"><span class="arch-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px; color: #FFFFFF">API &amp; regras</span><span style="font-size: 11px; color: #9C9A90">Node.js • TypeScript</span></span></div>
+<div class="arch-node" style="position: absolute; left: 18%; top: 79%; transform: translate(-50%, -50%)"><span class="arch-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5c0-1.4 2.9-2.5 6.5-2.5s6.5 1.1 6.5 2.5v10c0 1.4-2.9 2.5-6.5 2.5S3.5 16.4 3.5 15zM3.5 5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" stroke="currentColor" stroke-width="1.4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px; color: #FFFFFF">Dados</span><span style="font-size: 11px; color: #9C9A90">PostgreSQL</span></span></div>
+<div class="arch-node" style="position: absolute; left: 82%; top: 79%; transform: translate(-50%, -50%)"><span class="arch-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5zM7.5 10l1.8 1.8L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px; color: #FFFFFF">Monitoramento</span><span style="font-size: 11px; color: #9C9A90">Logs e alertas</span></span></div>
+</div>
+<div style="border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: #0E0E0D; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3A3936"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #3A3936"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #3A3936"></span><span style="margin-left: 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #9C9A90">duck-tech / projeto.ts</span></div>
+<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.5">
+<span><span style="color: #85837A">01 </span><span style="color: #D6CE9C">const</span> <span style="color: #FFFFFF">site</span> <span style="color: #9C9A90">=</span> <span style="color: #FFFFFF">DuckTech</span><span style="color: #9C9A90">()</span></span>
+<span><span style="color: #85837A">02 </span><span style="color: #FFD21F">buildSolution</span><span style="color: #9C9A90">(</span><span style="color: #CFCCC2">"web"</span><span style="color: #9C9A90">)</span></span>
+<span><span style="color: #85837A">03 </span><span style="color: #FFFFFF">design</span> <span style="color: #9C9A90">+</span> <span style="color: #FFFFFF">code</span></span>
+<span style="display: flex; align-items: center; gap: 10px"><span><span style="color: #85837A">04 </span><span style="color: #E8A49A">deploy</span></span><span style="position: relative; flex: 1; max-width: 200px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.08); overflow: hidden"><span class="arch-bar" style="position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #B5AD7E"></span></span><span class="arch-caret" style="width: 7px; height: 14px; background: #D6CE9C"></span></span>
+</div>
+</div>
+</div>
+</div>
+<div class="g3" style="margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{ pilares }}" as="p" hint-placeholder-count="3">
+<div class="card" style="height: 100%; background: #141413; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #C9C08D; letter-spacing: 0.08em">{{ p.n }}</span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">{{ p.t }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #9C9A90">{{ p.d }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 5. SISTEMAS -->
+<section id="sistemas" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 48px">
+<div style="max-width: 720px; margin: 0 0 56px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #C9C08D">SISTEMAS &amp; SOLUÇÕES</span>
+<h2 class="h2" style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em">Sistemas desenvolvidos para a sua operação.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9C9A90">Soluções prontas para implantação e personalização conforme a necessidade do seu negócio.</p>
+</div>
+<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch">
+<sc-for list="{{ sistemas }}" as="s" hint-placeholder-count="3">
+<div class="card {{ s.feat }}" style="position: relative; height: 100%; background: #141413; border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; gap: 24px; {{ s.cardStyle }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">{{ s.t }}</h3>
+<p style="margin: 0; font-size: 14px; color: #9C9A90">{{ s.sub }}</p>
+</div>
+<div style="height: 1px; background: rgba(255,255,255,0.08)"></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ s.items }}" as="i" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: #E2DFD5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="rgba(181,173,126,0.55)" stroke-width="1.2"></circle><path d="M5.5 9.2l2.3 2.3 4.7-4.9" stroke="#D6CE9C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{ i }}</li>
+</sc-for>
+</ul>
+<a class="btn {{ s.btnClass }}" href="{{ s.wa }}" target="_blank" rel="noopener" style="margin-top: auto; width: 100%">Solicitar demonstração</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 6. SERVIÇOS -->
+<section id="servicos" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 48px">
+<div style="max-width: 720px; margin: 0 0 56px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #C9C08D">SERVIÇOS</span>
+<h2 class="h2" style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em">Transformamos necessidades em soluções digitais.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9C9A90">Da primeira ideia ao produto final, desenvolvemos soluções para fortalecer sua presença digital.</p>
+</div>
+<div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{ servicos }}" as="s" hint-placeholder-count="4">
+<div class="card" style="height: 100%; background: #141413; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="{{ s.icon }}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<span style="font-size: 13px; font-weight: 600; color: #9C9A90">{{ s.n }}</span>
+</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 600">{{ s.t }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #9C9A90">{{ s.d }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ s.tags }}" as="tag" hint-placeholder-count="3">
+<span style="padding: 5px 11px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #B3B0A5">{{ tag }}</span>
+</sc-for>
+</div>
+<a class="more" href="{{ s.wa }}" target="_blank" rel="noopener" style="margin-top: auto; padding-top: 8px">Saber mais →</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 7. DIFERENCIAIS -->
+<section id="diferenciais" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 48px">
+<div style="max-width: 720px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #C9C08D">DIFERENCIAIS</span>
+<h2 class="h2" style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em">Por que escolher a Duck Tech?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9C9A90">Unimos visão de negócio, design e engenharia para entregar produtos digitais que realmente geram resultado — não apenas sites bonitos.</p>
+</div>
+<div class="commit" style="display: flex; align-items: center; gap: 24px; padding: 24px 28px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: rgba(255,255,255,0.02); margin-bottom: 20px">
+<span style="flex-shrink: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #FFFFFF">NOSSO COMPROMISSO</span>
+<span style="width: 1px; align-self: stretch; background: rgba(255,255,255,0.1)"></span>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #CFCCC2">Entregar tecnologia que funciona, design que diferencia e uma parceria que acompanha o crescimento do seu negócio.</p>
+</div>
+<div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{ diferenciais }}" as="d" hint-placeholder-count="4">
+<div class="card" style="height: 100%; background: #141413; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 32px; display: flex; gap: 20px; align-items: flex-start">
+<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; color: #D6CE9C"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="{{ d.icon }}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">{{ d.t }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #9C9A90">{{ d.d }}</p>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 8. COMO TRABALHAMOS -->
+<section id="como-funciona" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 48px">
+<div style="max-width: 720px; margin: 0 0 64px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #C9C08D">COMO TRABALHAMOS</span>
+<h2 class="h2" style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em">Do briefing ao lançamento, com você em cada etapa.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9C9A90">Um processo claro, transparente e sem surpresas — do primeiro contato à evolução contínua do seu produto digital.</p>
+</div>
+<div style="position: relative">
+<div class="steps-line" style="position: absolute; top: 28px; left: 28px; right: calc(33.33% - 49px); height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(181,173,126,0.45), rgba(255,255,255,0.05))"></div>
+<div class="g3" style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<sc-for list="{{ etapas }}" as="e" hint-placeholder-count="3">
+<div style="height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-right: 12px">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #141413; border: 1px solid rgba(181,173,126,0.5); box-shadow: 0 0 24px -6px rgba(181,173,126,0.6); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">{{ e.n }}</span>
+<h3 style="margin: 8px 0 0; font-size: 20px; font-weight: 600">{{ e.t }}</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #9C9A90; max-width: 340px">{{ e.d }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-start; margin-top: 56px">
+<a class="btn btn-indigo" href="{{ wa.processo }}" target="_blank" rel="noopener">Começar um projeto</a>
+</div>
+</section>
+
+<!-- 9. CTA FINAL -->
+<section id="contato" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px">
+<div style="max-width: 1040px; margin: 0 auto; background: #0E0E0D; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 6px; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.06)"><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3936"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3936"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3A3936"></span><span style="margin-left: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9C9A90">duck-tech / contato.ts</span></div>
+<div class="g2" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 40px 48px 0">
+<div style="display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px">
+<h2 class="h2" style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em">Sua próxima ideia merece sair do papel.<span class="arch-caret" style="display: inline-block; width: 12px; height: 30px; margin-left: 8px; vertical-align: -4px; background: #D6CE9C"></span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9C9A90; max-width: 560px">Vamos construir juntos uma solução digital para transformar seu negócio? Conte o que você precisa e retornamos com uma proposta.</p>
+<div class="cta-row" style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px">
+<a class="btn btn-primary" href="{{ wa.ctaProjeto }}" target="_blank" rel="noopener">Começar um projeto</a>
+<a class="btn btn-secondary" href="{{ wa.ctaEquipe }}" target="_blank" rel="noopener">Falar com a equipe</a>
+</div>
+<a href="{{ wa.ctaEquipe }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; align-self: flex-start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 2.5h2l1 3-1.5 1a8 8 0 0 0 4.5 4.5l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A11 11 0 0 1 2 4a1.5 1.5 0 0 1 1.5-1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg><span><span style="color: #D6CE9C">contato</span>: (92) 99190-2330</span></a>
+</div>
+<div style="display: flex; justify-content: center; align-items: flex-end; align-self: end">
+<img src="/_blob/677617bb09f66db715c7d347e0448667" alt="Mascote da Duck Tech programando no notebook" style="width: 100%; max-width: 240px; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5))">
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10. FOOTER -->
+<footer style="border-top: 1px solid rgba(255,255,255,0.06)">
+<div class="foot" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="display: flex; align-items: center; gap: 10px"><img src="/_blob/54b0292f5c01994f3aadca3627556406" alt="" style="width: 40px; height: 40px; display: block"><span style="font-weight: 800; letter-spacing: 0.12em; font-size: 15px">DUCK <span style="color: #B5AD7E">TECH</span></span></span>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #9C9A90; max-width: 300px">Transformamos ideias em soluções digitais. Sites, plataformas e sistemas web com estratégia, design e tecnologia.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #FFFFFF; padding-bottom: 4px">NAVEGAÇÃO</span>
+<a href="#inicio" style="font-size: 14px">Início</a><a href="#sobre" style="font-size: 14px">Sobre</a><a href="#servicos" style="font-size: 14px">Serviços</a><a href="#diferenciais" style="font-size: 14px">Diferenciais</a><a href="#como-funciona" style="font-size: 14px">Como funciona</a><a href="#contato" style="font-size: 14px">Contato</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #FFFFFF; padding-bottom: 4px">SERVIÇOS</span>
+<a href="#servicos" style="font-size: 14px">Sites e Landing Pages</a><a href="#servicos" style="font-size: 14px">Plataformas Web e SaaS</a><a href="#servicos" style="font-size: 14px">Sistemas Personalizados</a><a href="#servicos" style="font-size: 14px">Manutenção e Suporte</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #FFFFFF; padding-bottom: 4px">CONTATO</span>
+<a href="{{ wa.ctaEquipe }}" target="_blank" rel="noopener" style="font-size: 14px">(92) 99190-2330</a>
+<span style="font-size: 14px; color: #9C9A90">Brasil</span>
+</div>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #9C9A90">
+<span>© 2026 Duck Tech. Todos os direitos reservados.</span>
+<span style="display: flex; gap: 10px; flex-wrap: wrap"><a href="#">Privacidade</a><span aria-hidden="true">|</span><a href="#">Termos</a><span aria-hidden="true">|</span><span>Feito com tecnologia e identidade.</span></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this._raf = null;
+    if (this._onMove) window.removeEventListener('mousemove', this._onMove);
+  }
+
+  startSphere() {
+    if (this._raf || !this.canvas) return;
+    var c = this.canvas;
+    var ctx = c.getContext('2d');
+    if (!ctx) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var N = 320, pts = [], ga = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2;
+      var r = Math.sqrt(1 - y * y);
+      var th = ga * i;
+      pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+    var pairs = [];
+    for (var a = 0; a < N; a++) {
+      for (var b = a + 1; b < N; b++) {
+        var dx = pts[a][0] - pts[b][0], dy = pts[a][1] - pts[b][1], dz = pts[a][2] - pts[b][2];
+        if (dx * dx + dy * dy + dz * dz < 0.052) pairs.push([a, b]);
+      }
+    }
+    var self = this;
+    var mx = 0, my = 0, tx = 0, ty = 0;
+    this._onMove = function (e) {
+      var r = c.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+    };
+    if (!reduce) window.addEventListener('mousemove', this._onMove, { passive: true });
+    var rings = [
+      { rx: 1.30, ry: 0.34, rot: -0.35, speed: 0.00006, dot: 0.00022, a: 0.20 },
+      { rx: 1.18, ry: 0.52, rot: 0.55, speed: -0.00004, dot: -0.00016, a: 0.14 }
+    ];
+    var draw = function (t) {
+      if (!self.canvas) { self._raf = null; return; }
+      var w = c.clientWidth, h = c.clientHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      // suaviza o movimento do mouse (easing)
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      var floatY = reduce ? 0 : Math.sin(t * 0.0008) * 8;
+      var R = Math.min(w, h) * 0.36, cx = w / 2 + mx * 14, cy = h / 2 + floatY + my * 10;
+      var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.6);
+      glow.addColorStop(0, 'rgba(181,173,126,0.12)');
+      glow.addColorStop(1, 'rgba(181,173,126,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+      var ry = reduce ? 0.6 : t * 0.00016 + mx * 0.5;
+      var rx = 0.38 + (reduce ? 0 : Math.sin(t * 0.00005) * 0.08) + my * 0.3;
+      var cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+      var pulse = reduce ? 1 : 1 + Math.sin(t * 0.0012) * 0.015;
+      var P = new Array(N);
+      for (var k = 0; k < N; k++) {
+        var p = pts[k];
+        var x = p[0] * cy1 + p[2] * sy1;
+        var z = -p[0] * sy1 + p[2] * cy1;
+        var yy = p[1] * cx1 - z * sx1;
+        var zz = p[1] * sx1 + z * cx1;
+        var s = 2.8 / (2.8 + zz) * pulse;
+        P[k] = [cx + x * R * s, cy + yy * R * s, (1 - zz) / 2];
+      }
+      // anéis em volta: girando devagar, com um ponto percorrendo cada um
+      for (var ri = 0; ri < rings.length; ri++) {
+        var g0 = rings[ri];
+        var rot = g0.rot + (reduce ? 0 : t * g0.speed);
+        ctx.strokeStyle = 'rgba(196,188,146,' + g0.a + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(cx, cy, R * g0.rx, R * g0.ry, rot, 0, Math.PI * 2); ctx.stroke();
+        var ang = reduce ? 1 : t * g0.dot;
+        var ex = R * g0.rx * Math.cos(ang), ey = R * g0.ry * Math.sin(ang);
+        var px = cx + ex * Math.cos(rot) - ey * Math.sin(rot);
+        var py = cy + ex * Math.sin(rot) + ey * Math.cos(rot);
+        ctx.fillStyle = 'rgba(244,240,226,0.9)';
+        ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(181,173,126,0.25)';
+        ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      // linhas entre os pontos (mais visíveis)
+      ctx.lineWidth = 0.8;
+      for (var m = 0; m < pairs.length; m++) {
+        var A = P[pairs[m][0]], B = P[pairs[m][1]];
+        var f = (A[2] + B[2]) / 2;
+        ctx.strokeStyle = 'rgba(196,188,146,' + (0.06 + f * f * 0.32).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      for (var q = 0; q < N; q++) {
+        var D = P[q], g = D[2];
+        ctx.fillStyle = 'rgba(244,240,226,' + (0.2 + g * 0.75).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(D[0], D[1], 0.6 + g * 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce) self._raf = requestAnimationFrame(draw); else self._raf = null;
+    };
+    this._raf = requestAnimationFrame(draw);
+  }
+
+  renderVals() {
+    var self = this;
+    if (!this._setCanvas) {
+      this._setCanvas = function (el) {
+        self.canvas = el;
+        if (el) self.startSphere();
+        else if (self._raf) { cancelAnimationFrame(self._raf); self._raf = null; }
+      };
+    }
+    var wa = function (msg) { return 'https://wa.me/5592991902330?text=' + encodeURIComponent(msg); };
+    var cardBase = '';
+    return {
+      setCanvas: this._setCanvas,
+      wa: {
+        navOrcamento: wa('Olá, equipe Duck Tech! Gostaria de solicitar um orçamento.'),
+        heroOrcamento: wa('Olá, equipe Duck Tech! Vim pelo site e gostaria de solicitar um orçamento para o meu projeto.'),
+        heroServicos: wa('Olá, equipe Duck Tech! Gostaria de conhecer melhor os serviços de vocês.'),
+        processo: wa('Olá, equipe Duck Tech! Gostaria de começar um projeto com vocês.'),
+        ctaProjeto: wa('Olá, equipe Duck Tech! Tenho uma ideia e gostaria de começar um projeto.'),
+        ctaEquipe: wa('Olá, equipe Duck Tech! Gostaria de falar com a equipe.')
+      },
+      pilares: [
+        { n: '01', t: 'Inovação', d: 'Soluções criativas e alinhadas às necessidades de cada projeto, com design que traduz a personalidade da sua marca.' },
+        { n: '02', t: 'Tecnologia', d: 'Aplicações modernas, funcionais e eficientes, construídas com as melhores práticas e foco em performance.' },
+        { n: '03', t: 'Conexão', d: 'Tecnologia criada para aproximar empresas e pessoas, gerando experiências digitais memoráveis.' }
+      ],
+      sistemas: [
+        { t: 'Sistemas de PDV', sub: 'Frente de caixa e gestão comercial', featured: false, feat: '',
+          items: ['Estacionamento', 'Supermercado', 'Farmácia', 'Restaurante', 'Posto de Gasolina'],
+          cardStyle: cardBase + 'border: 1px solid rgba(255,255,255,0.08)', btnClass: 'btn-secondary',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de solicitar uma demonstração dos Sistemas de PDV.') },
+        { t: 'Sistemas Web', sub: 'Gestão especializada em nuvem', featured: true, feat: 'feat',
+          items: ['Clínica Médica', 'Clínica de Odontologia', 'Clínica de Pets'],
+          cardStyle: cardBase + 'border: 1px solid #B5AD7E; box-shadow: 0 0 0 1px rgba(181,173,126,0.25), 0 24px 70px -18px rgba(181,173,126,0.55)', btnClass: 'btn-indigo',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de solicitar uma demonstração dos Sistemas Web.') },
+        { t: 'Landing Pages', sub: 'Páginas de alta conversão e divulgação', featured: false, feat: '',
+          items: ['Eventos', 'Shows', 'Palestras', 'Portfólio', 'Seminários'],
+          cardStyle: cardBase + 'border: 1px solid rgba(255,255,255,0.08)', btnClass: 'btn-secondary',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de solicitar uma demonstração das Landing Pages.') }
+      ],
+      servicos: [
+        { n: '01', t: 'Sites institucionais e Landing Pages', d: 'Desenvolvimento de sites profissionais e páginas estratégicas para apresentar marcas, produtos e serviços com clareza e impacto.', tags: ['Institucional', 'Landing Page', 'SEO'],
+          icon: 'M2.5 4.5h15v11h-15zM2.5 7.5h15M5 6h.01M7 6h.01',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de saber mais sobre sites institucionais e landing pages.') },
+        { n: '02', t: 'Plataformas Web e SaaS', d: 'Criação de plataformas digitais e aplicações web escaláveis para diferentes modelos de negócio, com arquitetura pensada para crescer.', tags: ['SaaS', 'Dashboard', 'API'],
+          icon: 'M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de saber mais sobre plataformas web e SaaS.') },
+        { n: '03', t: 'Sistemas Web Personalizados', d: 'Sistemas desenvolvidos sob medida para otimizar processos, organizar informações e facilitar a gestão do seu negócio.', tags: ['Sob medida', 'Automação', 'Gestão'],
+          icon: 'M7 6l-4 4 4 4M13 6l4 4-4 4M11 4l-2 12',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de saber mais sobre sistemas web personalizados.') },
+        { n: '04', t: 'Manutenção e Suporte', d: 'Acompanhamento técnico, atualizações, melhorias e manutenção contínua de aplicações web para manter tudo funcionando.', tags: ['Suporte', 'Atualizações', 'Monitoramento'],
+          icon: 'M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5zM7.5 10l1.8 1.8L13 8',
+          wa: wa('Olá, equipe Duck Tech! Gostaria de saber mais sobre manutenção e suporte.') }
+      ],
+      diferenciais: [
+        { t: 'Design sob medida', d: 'Cada projeto é único. Criamos interfaces com personalidade, alinhadas à identidade da sua marca — sem templates genéricos.', icon: 'M3 17l3.5-1 9-9-2.5-2.5-9 9zM12 6l2.5 2.5' },
+        { t: 'Performance e escalabilidade', d: 'Código otimizado, boas práticas e arquitetura preparada para crescer junto com o seu negócio.', icon: 'M3 15l4.5-4.5 3 3L17 7M12.5 7H17v4.5' },
+        { t: 'Comunicação direta', d: 'Você fala direto com quem desenvolve. Processo transparente, prazos claros e acompanhamento em cada etapa.', icon: 'M3.5 4.5h13v9h-7l-4 3v-3h-2z' },
+        { t: 'Suporte contínuo', d: 'Não abandonamos o projeto após o lançamento. Acompanhamento técnico e evolução constante da sua aplicação.', icon: 'M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3h-3' }
+      ],
+      etapas: [
+        { n: '01', t: 'Briefing e descoberta', d: 'Entendemos o seu negócio, o público e os objetivos do projeto para definir a melhor estratégia digital.' },
+        { n: '02', t: 'Design e desenvolvimento', d: 'Criamos a identidade visual e desenvolvemos a solução com foco em performance, usabilidade e escalabilidade.' },
+        { n: '03', t: 'Entrega e suporte', d: 'Publicamos o projeto, acompanhamos os resultados e oferecemos suporte contínuo para evoluir a aplicação.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

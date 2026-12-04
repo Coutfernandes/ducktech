@@ -68,6 +68,139 @@
         </div>
       </div>
     </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section id="sobre" class="mx-auto max-w-[1240px] scroll-mt-18 px-6 pt-24 pb-12">
+      <div class="grid items-center gap-14 lg:grid-cols-2">
+
+        <!-- Coluna esquerda: texto -->
+        <div class="flex flex-col gap-[22px]">
+          <span class="text-xs font-semibold tracking-[0.16em] text-duck-khaki-tag">SOBRE A DUCK TECH</span>
+          <h2 class="text-[28px] leading-[1.2] font-bold tracking-[-0.025em] lg:text-[34px]">
+            Tecnologia com propósito, design com identidade.
+          </h2>
+          <p class="text-base leading-[1.75] text-duck-muted">
+            Fundada em 2026 por Matheus Fernandes e seu irmão Marcos Fernandes, a Duck Tech nasceu com
+            o propósito de transformar ideias em soluções digitais. Desenvolvemos sites, plataformas e
+            sistemas web que conectam tecnologia, criatividade e estratégia para ajudar negócios a
+            crescerem no ambiente digital.
+          </p>
+          <ul class="flex flex-wrap gap-2.5">
+            <li class="rounded-full border border-white/10 px-3.5 py-2 text-[13px] text-duck-soft">Soluções 100% personalizadas</li>
+            <li class="rounded-full border border-white/10 px-3.5 py-2 text-[13px] text-duck-soft">Acompanhamento próximo</li>
+            <li class="rounded-full border border-white/10 px-3.5 py-2 text-[13px] text-duck-soft">Foco em resultado</li>
+          </ul>
+        </div>
+
+        <!-- Coluna direita: mapa animado da arquitetura -->
+        <div class="flex flex-col gap-3.5">
+          <span class="font-mono text-xs text-duck-muted">~/duck-tech/<span class="text-duck-khaki-light">arquitetura</span></span>
+
+          <div class="relative h-[340px] overflow-hidden sm:h-[400px]">
+            <!-- Curvas dos módulos até o centro (decorativas) -->
+            <svg viewBox="0 0 560 400" preserveAspectRatio="none" aria-hidden="true" class="absolute inset-0 size-full">
+              <g fill="none" stroke="rgba(181,173,126,0.55)" stroke-width="1.2">
+                <path class="arch-flow" d="M101 84 C 180 84, 200 200, 280 200" vector-effect="non-scaling-stroke" />
+                <path class="arch-flow" d="M459 84 C 380 84, 360 200, 280 200" vector-effect="non-scaling-stroke" />
+                <path class="arch-flow arch-flow-rev" d="M101 316 C 180 316, 200 200, 280 200" vector-effect="non-scaling-stroke" />
+                <path class="arch-flow arch-flow-rev" d="M459 316 C 380 316, 360 200, 280 200" vector-effect="non-scaling-stroke" />
+              </g>
+            </svg>
+
+            <!-- Centro: pato + 2 anéis pulsando -->
+            <div class="absolute top-1/2 left-1/2 flex size-32 -translate-1/2 items-center justify-center" aria-hidden="true">
+              <span class="arch-pulse absolute inset-0 rounded-full border border-duck-khaki/50"></span>
+              <span class="arch-pulse arch-pulse-2 absolute inset-0 rounded-full border border-duck-khaki/50"></span>
+              <span class="relative flex size-[104px] items-center justify-center rounded-full border border-duck-khaki bg-duck-bg shadow-[0_0_40px_-8px_rgba(181,173,126,0.55)]">
+                <img src="/img/duck-head.png" alt="" class="size-18" />
+              </span>
+            </div>
+
+            <!-- 4 módulos nos cantos -->
+            <div class="arch-node absolute top-[21%] left-[18%] flex -translate-1/2 items-center gap-2 rounded-[10px] border border-white/12 bg-duck-bg px-2.5 py-2 whitespace-nowrap sm:gap-2.5 sm:px-3.5 sm:py-2.5">
+              <span class="hidden size-8 shrink-0 items-center justify-center rounded-lg border border-duck-khaki/35 text-duck-khaki-light sm:inline-flex">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 4.5h15v11h-15zM2.5 7.5h15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-semibold">Interface</span>
+                <span class="text-[11px] text-duck-muted">React • Next.js</span>
+              </span>
+            </div>
+
+            <div class="arch-node arch-node-alt absolute top-[21%] left-[82%] flex -translate-1/2 items-center gap-2 rounded-[10px] border border-white/12 bg-duck-bg px-2.5 py-2 whitespace-nowrap sm:gap-2.5 sm:px-3.5 sm:py-2.5">
+              <span class="hidden size-8 shrink-0 items-center justify-center rounded-lg border border-duck-khaki/35 text-duck-khaki-light sm:inline-flex">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-semibold">API &amp; regras</span>
+                <span class="text-[11px] text-duck-muted">Node.js • TypeScript</span>
+              </span>
+            </div>
+
+            <div class="arch-node absolute top-[79%] left-[18%] flex -translate-1/2 items-center gap-2 rounded-[10px] border border-white/12 bg-duck-bg px-2.5 py-2 whitespace-nowrap sm:gap-2.5 sm:px-3.5 sm:py-2.5">
+              <span class="hidden size-8 shrink-0 items-center justify-center rounded-lg border border-duck-khaki/35 text-duck-khaki-light sm:inline-flex">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5c0-1.4 2.9-2.5 6.5-2.5s6.5 1.1 6.5 2.5v10c0 1.4-2.9 2.5-6.5 2.5S3.5 16.4 3.5 15zM3.5 5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" stroke="currentColor" stroke-width="1.4"/></svg>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-semibold">Dados</span>
+                <span class="text-[11px] text-duck-muted">PostgreSQL</span>
+              </span>
+            </div>
+
+            <div class="arch-node arch-node-alt absolute top-[79%] left-[82%] flex -translate-1/2 items-center gap-2 rounded-[10px] border border-white/12 bg-duck-bg px-2.5 py-2 whitespace-nowrap sm:gap-2.5 sm:px-3.5 sm:py-2.5">
+              <span class="hidden size-8 shrink-0 items-center justify-center rounded-lg border border-duck-khaki/35 text-duck-khaki-light sm:inline-flex">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5zM7.5 10l1.8 1.8L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-semibold">Monitoramento</span>
+                <span class="text-[11px] text-duck-muted">Logs e alertas</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Janela de código -->
+          <div class="overflow-hidden rounded-xl border border-white/8 bg-duck-code" aria-hidden="true">
+            <div class="flex items-center gap-1.5 border-b border-white/6 px-3.5 py-2.5">
+              <span class="size-2 rounded-full bg-[#3A3936]"></span>
+              <span class="size-2 rounded-full bg-[#3A3936]"></span>
+              <span class="size-2 rounded-full bg-[#3A3936]"></span>
+              <span class="ml-2 font-mono text-[11px] text-duck-muted">duck-tech / projeto.ts</span>
+            </div>
+            <div class="flex flex-col gap-1.5 px-4 py-3.5 font-mono text-[13px] leading-normal">
+              <span><span class="text-[#85837A]">01 </span><span class="text-duck-khaki-light">const</span> site <span class="text-duck-muted">=</span> DuckTech<span class="text-duck-muted">()</span></span>
+              <span><span class="text-[#85837A]">02 </span><span class="text-duck-yellow">buildSolution</span><span class="text-duck-muted">(</span><span class="text-duck-soft">"web"</span><span class="text-duck-muted">)</span></span>
+              <span><span class="text-[#85837A]">03 </span>design <span class="text-duck-muted">+</span> code</span>
+              <span class="flex items-center gap-2.5">
+                <span><span class="text-[#85837A]">04 </span><span class="text-[#E8A49A]">deploy</span></span>
+                <span class="relative h-1 max-w-[200px] flex-1 overflow-hidden rounded bg-white/8">
+                  <span class="arch-bar absolute inset-y-0 left-0 rounded bg-duck-khaki"></span>
+                </span>
+                <span class="arch-caret h-3.5 w-[7px] bg-duck-khaki-light"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 pilares -->
+      <div class="mt-16 grid gap-5 lg:grid-cols-3">
+        <article class="flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
+          <span class="text-[13px] font-semibold tracking-[0.08em] text-duck-khaki-tag">01</span>
+          <h3 class="text-xl font-semibold">Inovação</h3>
+          <p class="text-[15px] leading-[1.7] text-duck-muted">Soluções criativas e alinhadas às necessidades de cada projeto, com design que traduz a personalidade da sua marca.</p>
+        </article>
+        <article class="flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
+          <span class="text-[13px] font-semibold tracking-[0.08em] text-duck-khaki-tag">02</span>
+          <h3 class="text-xl font-semibold">Tecnologia</h3>
+          <p class="text-[15px] leading-[1.7] text-duck-muted">Aplicações modernas, funcionais e eficientes, construídas com as melhores práticas e foco em performance.</p>
+        </article>
+        <article class="flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
+          <span class="text-[13px] font-semibold tracking-[0.08em] text-duck-khaki-tag">03</span>
+          <h3 class="text-xl font-semibold">Conexão</h3>
+          <p class="text-[15px] leading-[1.7] text-duck-muted">Tecnologia criada para aproximar empresas e pessoas, gerando experiências digitais memoráveis.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="/src/main.js"></script>

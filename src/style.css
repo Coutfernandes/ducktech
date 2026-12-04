@@ -36,4 +36,39 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   .nav-link {
     @apply text-sm font-medium text-duck-muted transition-colors hover:text-white;
   }
+
+  /* ---------- Mapa da arquitetura (seção Sobre) ---------- */
+
+  /* Módulo flutuando. A centralização usa a propriedade `translate`
+     (utilitário -translate-1/2 do Tailwind v4), então a animação pode usar
+     `transform` sem desfazer o centro: as duas se somam. */
+  .arch-node { animation: arch-float 6s ease-in-out infinite; }
+  .arch-node-alt { animation-delay: -3s; } /* começa no meio do ciclo: alterna */
+
+  /* Linhas tracejadas "andando" até o centro */
+  .arch-flow { stroke-dasharray: 4 7; animation: arch-dash 1.6s linear infinite; }
+  .arch-flow-rev { animation-direction: reverse; }
+
+  /* Anéis pulsando em volta do pato */
+  .arch-pulse { animation: arch-pulse 3s ease-out infinite; }
+  .arch-pulse-2 { animation-delay: 1.5s; }
+
+  /* Barra de deploy e cursor da janela de código */
+  .arch-bar { animation: arch-bar 3.2s ease-in-out infinite; }
+  .arch-caret { animation: arch-blink 1s steps(1) infinite; }
+}
+
+@keyframes arch-float { 50% { transform: translateY(-6px); } }
+@keyframes arch-dash  { to { stroke-dashoffset: -22; } }
+@keyframes arch-pulse {
+  from { transform: scale(0.8); opacity: 0.9; }
+  to   { transform: scale(1.7); opacity: 0; }
+}
+@keyframes arch-bar   { 0% { width: 0; } 70%, 100% { width: 100%; } }
+@keyframes arch-blink { 50% { opacity: 0; } }
+
+/* Quem pediu ao sistema "menos movimento" vê tudo parado (barra cheia). */
+@media (prefers-reduced-motion: reduce) {
+  .arch-node, .arch-flow, .arch-pulse, .arch-bar, .arch-caret { animation: none; }
+  .arch-bar { width: 100%; }
 }
