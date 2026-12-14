@@ -23,6 +23,10 @@ npm run build      # gera a versão de produção em dist/
 npm run preview    # testa a build localmente
 ```
 
+**Site no ar:** https://coutfernandes.github.io/ducktech/ — publicado pelo GitHub Actions (`.github/workflows/deploy.yml`) a cada `git push` na `main`. O `vite.config.js` usa `base: './'` (caminhos relativos) por causa da subpasta `/ducktech/`.
+
+**Commits:** sempre um commit por assunto, nunca misturar mudanças diferentes.
+
 ## Estrutura
 
 ```
@@ -66,7 +70,7 @@ WhatsApp: todo botão de ação é `<a href="https://wa.me/5592991902330" target
 - [x] **Parte 4** — Sistemas & Soluções (`#sistemas`) e Serviços (`#servicos`)
 - [x] **Parte 5** — Diferenciais (`#diferenciais`) e Como trabalhamos (`#como-funciona`)
 - [x] **Parte 6** — Card de contato (`#contato`) e rodapé
-- [ ] **Parte 7** — Revisão responsiva (avaliar menu hambúrguer no celular), acessibilidade, SEO básico (meta description, Open Graph), build e deploy (Vercel ou GitHub Pages)
+- [x] **Parte 7** — Menu hambúrguer no celular, acessibilidade (skip link, foco visível, contraste), SEO (meta description, Open Graph) e deploy no GitHub Pages
 
 ## Especificação das partes restantes (detalhes exatos no protótipo)
 

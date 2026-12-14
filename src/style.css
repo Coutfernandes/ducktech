@@ -138,6 +138,21 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
 
   /* Barra de deploy da janela de código */
   .arch-bar { animation: arch-bar 3.2s ease-in-out infinite; }
+
+  /* Bolinhas coloridas da barra das janelas de código (vermelha, amarela, verde).
+     Cada uma "acende" em sequência: o atraso (animation-delay) de cada cor
+     é diferente, então a luz passa da primeira para a última e recomeça. */
+  .win-dot { animation: win-dot 2.4s ease-in-out infinite; }
+  .win-dot-red    { background-color: #E5604F; color: #E5604F; }
+  .win-dot-yellow { background-color: #E8B93A; color: #E8B93A; animation-delay: 0.3s; }
+  .win-dot-green  { background-color: #5DB872; color: #5DB872; animation-delay: 0.6s; }
+}
+
+/* O brilho usa `currentColor`, ou seja, a própria cor da bolinha. */
+@keyframes win-dot {
+  0%, 100% { opacity: 0.55; transform: scale(1);   box-shadow: 0 0 0 0 transparent; }
+  25%      { opacity: 1;    transform: scale(1.2); box-shadow: 0 0 8px 1px currentColor; }
+  50%      { opacity: 0.55; transform: scale(1);   box-shadow: 0 0 0 0 transparent; }
 }
 
 @keyframes arch-float { 50% { transform: translateY(-6px); } }
@@ -150,6 +165,7 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
 
 /* Quem pediu ao sistema "menos movimento" vê tudo parado (barra cheia). */
 @media (prefers-reduced-motion: reduce) {
-  .arch-node, .arch-flow, .arch-pulse, .arch-bar { animation: none; }
+  .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
+  .win-dot { opacity: 1; }
   .arch-bar { width: 100%; }
 }
