@@ -94,6 +94,48 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
            bg-duck-card text-[15px] font-bold shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
   }
 
+  /* ---------- Como trabalhamos: fluxo entre as etapas ---------- */
+  /* Um pulso de luz (rastro + cabeça brilhante) percorre a linha do 1º ao 3º
+     círculo. Cada círculo acende quando o pulso passa por ele: o pulso vai e volta
+     (01 → 02 → 03 → 02 → 01) num ciclo de 6s, 3s para cada sentido. */
+  .flow-pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 1px;
+    transform: translateX(-100%); /* a cabeça fica na posição `left`, o rastro vem atrás */
+    background: linear-gradient(to right, transparent, rgba(214, 206, 156, 0.9));
+    animation: flow-move 6s linear infinite;
+  }
+  .flow-pulse::after {            /* cabeça brilhante */
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #D6CE9C;
+    box-shadow: 0 0 12px 3px rgba(181, 173, 126, 0.8);
+    transform: translateY(-50%);
+  }
+  /* Volta: o mesmo pulso, só que no sentido contrário (03 → 02 → 01).
+     O rastro fica à direita e a cabeça à esquerda. */
+  .flow-pulse-back {
+    transform: none;
+    background: linear-gradient(to left, transparent, rgba(214, 206, 156, 0.9));
+    animation-name: flow-move-back;
+  }
+  .flow-pulse-back::after { right: auto; left: 0; }
+
+  /* Ciclo de 6s: ida em 0-3s (01 → 02 → 03) e volta em 3-6s (03 → 02 → 01).
+     Cada círculo tem o seu próprio "keyframes" porque acende em momentos diferentes:
+     o 01 acende no começo, o 02 na ida (1,5s) e na volta (4,5s), o 03 no meio (3s). */
+  .step:nth-child(1) .step-number { animation: step-glow-1 6s ease-out infinite; }
+  .step:nth-child(2) .step-number { animation: step-glow-2 6s ease-out infinite; }
+  .step:nth-child(3) .step-number { animation: step-glow-3 6s ease-out infinite; }
+
   /* ---------- Atalho "Pular para o conteúdo" ---------- */
   /* Fica fora da tela e aparece no topo quando recebe foco (1º Tab da página). */
   .skip-link {
@@ -118,6 +160,29 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   }
   .footer-link {
     @apply self-start text-sm text-duck-muted transition-colors hover:text-white;
+  }
+
+  /* ---------- Borda colorida animada dos cards ---------- */
+  /* Um pseudo-elemento (::before) desenha um anel de 1px por cima da borda do card.
+     O anel é um degradê cônico (cores em círculo) que gira devagar: vermelho,
+     amarelo, verde e cáqui, as mesmas cores das bolinhas das janelas de código. */
+  .card-border, .service-card, .feature-card { position: relative; }
+  .card-border::before, .service-card::before, .feature-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;                 /* cobre exatamente a borda de 1px do card */
+    border-radius: inherit;      /* acompanha o canto arredondado */
+    padding: 1px;                /* espessura do anel */
+    background: conic-gradient(from var(--card-angle),
+      #E5604F, #E8B93A, #5DB872, #B5AD7E, #E5604F);
+    opacity: 0.7;
+    pointer-events: none;        /* não atrapalha cliques nos botões */
+    /* A máscara recorta o miolo: sobra só a borda colorida. */
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: card-spin 8s linear infinite;
   }
 
   /* ---------- Mapa da arquitetura (seção Sobre) ---------- */
@@ -148,6 +213,44 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   .win-dot-green  { background-color: #5DB872; color: #5DB872; animation-delay: 0.6s; }
 }
 
+/* Pulso de ida (01 → 03): anda de 0% a 100% da linha na 1ª metade do ciclo (0-3s). */
+@keyframes flow-move {
+  0%   { left: 0;    opacity: 0; }
+  4%   { opacity: 1; }
+  46%  { opacity: 1; }
+  50%  { left: 100%; opacity: 0; }
+  100% { left: 100%; opacity: 0; }
+}
+/* Pulso de volta (03 → 01): fica escondido na 1ª metade e volta na 2ª (3-6s). */
+@keyframes flow-move-back {
+  0%, 50% { left: 100%; opacity: 0; }
+  54%     { opacity: 1; }
+  96%     { opacity: 1; }
+  100%    { left: 0;    opacity: 0; }
+}
+/* Círculo "acende" (ON) e volta ao normal (OFF). Cada um acende quando o pulso passa. */
+@keyframes step-glow-1 {
+  0%, 100% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
+  12%, 90% { border-color: rgba(181, 173, 126, 0.5); transform: scale(1); box-shadow: 0 0 24px -6px rgba(181, 173, 126, 0.6); }
+}
+@keyframes step-glow-2 {
+  0%, 15%, 37%, 65%, 87% { border-color: rgba(181, 173, 126, 0.5); transform: scale(1); box-shadow: 0 0 24px -6px rgba(181, 173, 126, 0.6); }
+  25%, 75% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
+}
+@keyframes step-glow-3 {
+  0%, 40%, 62%, 100% { border-color: rgba(181, 173, 126, 0.5); transform: scale(1); box-shadow: 0 0 24px -6px rgba(181, 173, 126, 0.6); }
+  50% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
+}
+
+/* @property ensina o navegador que --card-angle é um ângulo; sem isso ele não
+   conseguiria animar a variável (trataria como texto) e o anel não giraria. */
+@property --card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes card-spin { to { --card-angle: 360deg; } }
+
 /* O brilho usa `currentColor`, ou seja, a própria cor da bolinha. */
 @keyframes win-dot {
   0%, 100% { opacity: 0.55; transform: scale(1);   box-shadow: 0 0 0 0 transparent; }
@@ -167,5 +270,8 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
   .win-dot { opacity: 1; }
+  .flow-pulse, .step-number { animation: none; }
+  .flow-pulse { display: none; }
+  .card-border::before, .service-card::before, .feature-card::before { animation: none; }
   .arch-bar { width: 100%; }
 }
