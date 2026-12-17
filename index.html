@@ -231,17 +231,17 @@
 
       <!-- 3 pilares -->
       <div class="mt-16 grid gap-5 lg:grid-cols-3">
-        <article class="flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
+        <article class="card-border flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
           <span class="text-[13px] font-semibold tracking-[0.08em] text-duck-khaki-tag">01</span>
           <h3 class="text-xl font-semibold">Inovação</h3>
           <p class="text-[15px] leading-[1.7] text-duck-muted">Soluções criativas e alinhadas às necessidades de cada projeto, com design que traduz a personalidade da sua marca.</p>
         </article>
-        <article class="flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
+        <article class="card-border flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
           <span class="text-[13px] font-semibold tracking-[0.08em] text-duck-khaki-tag">02</span>
           <h3 class="text-xl font-semibold">Tecnologia</h3>
           <p class="text-[15px] leading-[1.7] text-duck-muted">Aplicações modernas, funcionais e eficientes, construídas com as melhores práticas e foco em performance.</p>
         </article>
-        <article class="flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
+        <article class="card-border flex h-full flex-col gap-3.5 rounded-[14px] border border-white/8 bg-duck-card p-8">
           <span class="text-[13px] font-semibold tracking-[0.08em] text-duck-khaki-tag">03</span>
           <h3 class="text-xl font-semibold">Conexão</h3>
           <p class="text-[15px] leading-[1.7] text-duck-muted">Tecnologia criada para aproximar empresas e pessoas, gerando experiências digitais memoráveis.</p>
@@ -263,7 +263,7 @@
 
       <div class="grid items-stretch gap-5 lg:grid-cols-3">
         <!-- PDV -->
-        <article class="flex h-full flex-col gap-6 rounded-2xl border border-white/8 bg-duck-card px-8 py-9">
+        <article class="card-border flex h-full flex-col gap-6 rounded-2xl border border-white/8 bg-duck-card px-8 py-9">
           <div class="flex flex-col gap-2">
             <h3 class="text-2xl font-bold tracking-[-0.01em]">Sistemas de PDV</h3>
             <p class="text-sm text-duck-muted">Frente de caixa e gestão comercial</p>
@@ -283,7 +283,7 @@
         </article>
 
         <!-- Sistemas Web (destaque) -->
-        <article class="flex h-full flex-col gap-6 rounded-2xl border border-duck-khaki bg-duck-card px-8 py-9 shadow-[0_0_0_1px_rgba(181,173,126,0.25),0_24px_70px_-18px_rgba(181,173,126,0.55)]">
+        <article class="card-border flex h-full flex-col gap-6 rounded-2xl border border-duck-khaki bg-duck-card px-8 py-9">
           <div class="flex flex-col gap-2">
             <h3 class="text-2xl font-bold tracking-[-0.01em]">Sistemas Web</h3>
             <p class="text-sm text-duck-muted">Gestão especializada em nuvem</p>
@@ -301,7 +301,7 @@
         </article>
 
         <!-- Landing Pages -->
-        <article class="flex h-full flex-col gap-6 rounded-2xl border border-white/8 bg-duck-card px-8 py-9">
+        <article class="card-border flex h-full flex-col gap-6 rounded-2xl border border-white/8 bg-duck-card px-8 py-9">
           <div class="flex flex-col gap-2">
             <h3 class="text-2xl font-bold tracking-[-0.01em]">Landing Pages</h3>
             <p class="text-sm text-duck-muted">Páginas de alta conversão e divulgação</p>
@@ -502,7 +502,11 @@
              left-7 = 28px = metade do círculo de 56px.
              right: a 3ª coluna ocupa 1/3 da largura menos parte do gap;
              a conta "33.33% - 49px" cai exatamente no centro do 3º círculo. -->
-        <div class="absolute top-7 left-7 hidden h-px bg-linear-to-r from-white/5 via-duck-khaki/45 to-white/5 lg:right-[calc(33.333%-49px)] lg:block" aria-hidden="true"></div>
+        <div class="absolute top-7 left-7 hidden h-px bg-linear-to-r from-white/5 via-duck-khaki/45 to-white/5 lg:right-[calc(33.333%-49px)] lg:block" aria-hidden="true">
+          <!-- Pulso de luz que viaja pela linha (animação .flow-pulse no style.css) -->
+          <span class="flow-pulse"></span>
+          <span class="flow-pulse flow-pulse-back"></span>
+        </div>
 
         <ol class="relative grid gap-8 lg:grid-cols-3">
           <li class="step">
@@ -522,13 +526,6 @@
           </li>
         </ol>
       </div>
-
-      <div class="mt-14">
-        <a class="btn btn-khaki" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
-           data-wa="Olá, equipe Duck Tech! Gostaria de começar um projeto com vocês.">
-          Começar um projeto
-        </a>
-      </div>
     </section>
 
     <!-- ========== CONTATO (card estilo janela de código) ========== -->
@@ -542,9 +539,9 @@
           <span class="ml-2.5 font-mono text-xs text-duck-muted">duck-tech / contato.ts</span>
         </div>
 
-        <!-- Corpo: texto | mascote -->
-        <div class="grid items-center gap-8 px-6 pt-10 sm:px-12 lg:grid-cols-[1.6fr_1fr]">
-          <div class="flex flex-col gap-4.5 lg:pb-10">
+        <!-- Corpo: texto -->
+        <div class="px-6 py-10 sm:px-12">
+          <div class="flex flex-col gap-4.5">
             <h2 class="text-[28px] leading-[1.2] font-bold tracking-tight lg:text-[34px]">
               Sua próxima ideia merece sair do papel.
             </h2>
@@ -568,15 +565,6 @@
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 2.5h2l1 3-1.5 1a8 8 0 0 0 4.5 4.5l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A11 11 0 0 1 2 4a1.5 1.5 0 0 1 1.5-1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
               <span><span class="text-duck-khaki-light">contato</span>: (92) 99190-2330</span>
             </a>
-          </div>
-
-          <!-- Mascote encostado na base do card.
-               mix-blend-lighten: em cada pixel fica a cor mais clara entre a imagem e o fundo.
-               Como o fundo da imagem é preto puro, o preto "some" e aparece o fundo do card. -->
-          <div class="flex justify-center self-end">
-            <img src="/img/duck-mascote.png" width="240" height="240" loading="lazy"
-                 alt="Mascote da Duck Tech: um pato de boné e óculos escuros programando no notebook, sentado sobre o logo DUCK TECH"
-                 class="block h-auto w-full max-w-60 mix-blend-lighten" />
           </div>
         </div>
       </div>
