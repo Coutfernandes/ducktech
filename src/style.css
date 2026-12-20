@@ -175,7 +175,8 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
     padding: 1px;                /* espessura do anel */
     background: conic-gradient(from var(--card-angle),
       #E5604F, #E8B93A, #5DB872, #B5AD7E, #E5604F);
-    opacity: 0.7;
+    opacity: 0;                  /* escondido até o mouse passar */
+    transition: opacity 0.3s ease;
     pointer-events: none;        /* não atrapalha cliques nos botões */
     /* A máscara recorta o miolo: sobra só a borda colorida. */
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -183,7 +184,18 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     animation: card-spin 8s linear infinite;
+    animation-play-state: paused; /* só gira quando está visível */
   }
+  /* Mostra o anel no hover ou quando um link/botão do card recebe foco (teclado). */
+  .card-border:hover::before, .service-card:hover::before, .feature-card:hover::before,
+  .card-border:focus-within::before, .service-card:focus-within::before, .feature-card:focus-within::before {
+    opacity: 0.8;
+    animation-play-state: running;
+  }
+
+  /* ---------- Seções que surgem ao rolar (classes aplicadas por src/reveal.js) ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-visible { opacity: 1; transform: none; }
 
   /* ---------- Mapa da arquitetura (seção Sobre) ---------- */
 
