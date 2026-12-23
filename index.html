@@ -21,13 +21,31 @@
     <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://coutfernandes.github.io/ducktech/" />
     <!-- Cor da barra do navegador no celular -->
-    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="theme-color" content="#1B1B1A" />
     <link rel="icon" href="/img/duck-head.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
+  <!-- Fundo: estrelas cadentes bem leves. Decorativo, fixo atrás da página. -->
+  <div class="stars" aria-hidden="true">
+    <span style="left:82%;top:23%;--l:140px;--t:15s;--d:-16s;--m:760px;--o:0.35"></span>
+    <span style="left:48%;top:20%;--l:140px;--t:18s;--d:-5s;--m:520px;--o:0.45"></span>
+    <span style="left:63%;top:-3%;--l:70px;--t:18s;--d:-1s;--m:760px;--o:0.45"></span>
+    <span style="left:82%;top:29%;--l:90px;--t:18s;--d:0s;--m:760px;--o:0.35"></span>
+    <span style="left:32%;top:-10%;--l:90px;--t:11s;--d:0s;--m:640px;--o:0.45"></span>
+    <span style="left:81%;top:25%;--l:90px;--t:18s;--d:-7s;--m:760px;--o:0.45"></span>
+    <span style="left:88%;top:-12%;--l:70px;--t:15s;--d:-8s;--m:640px;--o:0.55"></span>
+    <span style="left:35%;top:33%;--l:110px;--t:13s;--d:-7s;--m:760px;--o:0.45"></span>
+    <span style="left:28%;top:-8%;--l:70px;--t:15s;--d:-3s;--m:640px;--o:0.45"></span>
+    <span style="left:33%;top:-11%;--l:70px;--t:11s;--d:-6s;--m:520px;--o:0.45"></span>
+    <span style="left:73%;top:33%;--l:140px;--t:15s;--d:-2s;--m:760px;--o:0.55"></span>
+    <span style="left:50%;top:37%;--l:110px;--t:13s;--d:-2s;--m:640px;--o:0.45"></span>
+    <span style="left:26%;top:14%;--l:70px;--t:11s;--d:-7s;--m:760px;--o:0.35"></span>
+    <span style="left:26%;top:-9%;--l:140px;--t:15s;--d:-5s;--m:760px;--o:0.55"></span>
+  </div>
+
   <!-- Atalho para quem navega pelo teclado: só aparece ao apertar Tab -->
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
@@ -35,7 +53,11 @@
   <header class="sticky top-0 z-20 border-b border-white/6 bg-duck-bg/85 backdrop-blur-md">
     <nav aria-label="Principal" class="relative mx-auto flex h-18 max-w-310 items-center justify-between gap-6 px-6">
       <a href="#inicio" class="flex items-center gap-2.5">
-        <img src="/img/duck-head.png" alt="" class="size-11" />
+        <!-- Pato animado (GIF). Quem pediu "menos movimento" no sistema recebe a imagem parada. -->
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/img/duck-head.png" />
+          <img src="/img/duck-animado.gif" alt="" width="48" height="48" class="size-12" />
+        </picture>
         <span class="text-[17px] font-extrabold tracking-[0.12em]">
           DUCK <span class="text-duck-khaki">TECH</span>
         </span>
@@ -89,8 +111,9 @@
     <section id="inicio" class="mx-auto max-w-310 px-6 pt-22 pb-6">
       <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
         <div class="flex flex-col gap-7">
+          <span class="text-xs font-semibold tracking-[0.16em] text-duck-khaki-tag">SITES · PLATAFORMAS · SISTEMAS WEB</span>
           <h1 class="text-[38px] leading-[1.1] font-bold tracking-[-0.03em] lg:text-[50px]">
-            Sua ideia tem propósito. Nós a tornamos tecnologia.
+            Sua ideia tem propósito. <span class="text-duck-khaki">Nós a tornamos tecnologia.</span>
           </h1>
           <p class="max-w-135 text-lg leading-[1.65] text-duck-muted">
             A Duck Tech desenvolve sites, plataformas e sistemas web que unem estratégia, design e
@@ -114,6 +137,14 @@
         <div class="relative h-90 lg:h-130">
           <canvas id="hero-sphere" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
         </div>
+      </div>
+
+      <!-- Faixa de tecnologias (as mesmas do mapa da arquitetura) -->
+      <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/6 pt-6">
+        <span class="font-mono text-xs tracking-[0.14em] text-duck-muted">STACK</span>
+        <ul class="flex flex-wrap gap-x-7 gap-y-2 font-mono text-[13px] text-duck-soft">
+          <li>React</li><li>Next.js</li><li>Node.js</li><li>TypeScript</li><li>PostgreSQL</li>
+        </ul>
       </div>
     </section>
 

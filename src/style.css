@@ -2,9 +2,9 @@
 
 @theme {
   /* Fundos */
-  --color-duck-bg: #0A0A0A;      /* fundo da página */
-  --color-duck-card: #141413;    /* cards */
-  --color-duck-code: #0E0E0D;    /* janelas de código */
+  --color-duck-bg: #1B1B1A;      /* fundo da página (cinza escuro) */
+  --color-duck-card: #272726;    /* cards (cinza um tom acima do fundo) */
+  --color-duck-code: #222221;    /* janelas de código */
 
   /* Cores da logo */
   --color-duck-khaki: #B5AD7E;        /* cáqui do "TECH" */
@@ -23,6 +23,38 @@
 
 html { scroll-behavior: smooth; }
 body { @apply bg-duck-bg text-white font-sans antialiased; }
+
+/* Fundo: estrelas cadentes (HTML em <div class="stars">). Fixas atrás de tudo, sem cliques.
+   Cada estrela é uma linha fina com rastro (degradê) que cai na diagonal, de cima à
+   direita para baixo à esquerda. Ela só aparece no começo do ciclo; no resto do tempo
+   fica invisível, então poucas estrelas estão na tela ao mesmo tempo. */
+.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.stars span {
+  position: absolute;
+  width: var(--l);
+  height: 1px;
+  background: linear-gradient(to right, var(--color-duck-khaki-light), transparent);
+  border-radius: 9999px;
+  rotate: -45deg;        /* a ponta (esquerda) aponta para baixo */
+  opacity: 0;
+  animation: star-fall var(--t) linear infinite;
+  animation-delay: var(--d);
+}
+@keyframes star-fall {
+  0%   { translate: 0 0; opacity: 0; }
+  4%   { opacity: var(--o); }
+  22%  { translate: calc(var(--m) * -1) var(--m); opacity: 0; }
+  100% { translate: calc(var(--m) * -1) var(--m); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .stars { display: none; } }
+
+/* Navbar ao rolar (atributo colocado por src/nav.js). */
+header[data-scrolled] {
+  background-color: rgba(27, 27, 26, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+}
+header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
 /* Acessibilidade: contorno cáqui em tudo que recebe foco pelo teclado (Tab).
    :focus-visible só aparece no teclado, não ao clicar com o mouse. */
@@ -47,8 +79,15 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   .btn-secondary { @apply border border-white/12 bg-white/4 text-white; }
 
   .nav-link {
-    @apply text-sm font-medium text-duck-muted transition-colors hover:text-white;
+    @apply relative text-sm font-medium text-duck-muted transition-colors hover:text-white;
   }
+  /* Link da seção atual: branco, com um traço cáqui embaixo. */
+  .nav-link[aria-current="true"] { @apply text-white; }
+  .nav-link[aria-current="true"]::after {
+    content: "";
+    @apply absolute inset-x-0 -bottom-1.5 h-px bg-duck-khaki;
+  }
+  .mobile-link[aria-current="true"] { @apply text-duck-khaki-light; }
 
   /* ---------- Sistemas: lista com check ---------- */
   .check-list { @apply flex flex-col gap-3.5; }
@@ -166,7 +205,20 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
   /* Um pseudo-elemento (::before) desenha um anel de 1px por cima da borda do card.
      O anel é um degradê cônico (cores em círculo) que gira devagar: vermelho,
      amarelo, verde e cáqui, as mesmas cores das bolinhas das janelas de código. */
-  .card-border, .service-card, .feature-card { position: relative; }
+  .card-border, .service-card, .feature-card {
+    position: relative;
+    transition: transform 0.25s ease;
+  }
+  .card-border:hover, .service-card:hover, .feature-card:hover {
+    transform: translateY(-4px);
+  }
+  /* Ícones dos cards acendem quando o mouse está no card. */
+  .service-icon, .feature-icon { transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease; }
+  .service-card:hover .service-icon, .feature-card:hover .feature-icon {
+    border-color: rgba(181, 173, 126, 0.6);
+    color: var(--color-duck-khaki-light);
+    background-color: rgba(181, 173, 126, 0.08);
+  }
   .card-border::before, .service-card::before, .feature-card::before {
     content: "";
     position: absolute;
@@ -282,6 +334,8 @@ body { @apply bg-duck-bg text-white font-sans antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
   .win-dot { opacity: 1; }
+  .card-border, .service-card, .feature-card { transition: none; }
+  .card-border:hover, .service-card:hover, .feature-card:hover { transform: none; }
   .flow-pulse, .step-number { animation: none; }
   .flow-pulse { display: none; }
   .card-border::before, .service-card::before, .feature-card::before { animation: none; }
