@@ -35,7 +35,7 @@ Este repositório contém a **landing page oficial** da empresa.
 2. **Design e desenvolvimento:** projetamos e construímos a solução.
 3. **Entrega e suporte:** colocamos no ar e seguimos ao seu lado.
 
-## Tecnologias da landing page.
+## Tecnologias da landing page
 
 - [Vite](https://vite.dev/): ambiente de desenvolvimento e build
 - [Tailwind CSS v4](https://tailwindcss.com/): estilização
