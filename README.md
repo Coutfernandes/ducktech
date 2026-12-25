@@ -42,28 +42,6 @@ Este repositório contém a **landing page oficial** da empresa.
 - JavaScript puro, sem frameworks
 - GitHub Actions + GitHub Pages: deploy automático
 
-## Rodando localmente
-
-Requer [Node.js](https://nodejs.org/) instalado.
-
-```bash
-npm install      # instala as dependências
-npm run dev      # servidor local em http://localhost:5173
-npm run build    # gera a versão de produção em dist/
-npm run preview  # testa a build localmente
-```
-
-## Estrutura
-
-```
-index.html        # página completa
-src/
-  style.css       # tokens de design e componentes
-  main.js         # links do WhatsApp e inicialização
-  hero-sphere.js  # esfera de partículas do hero
-public/img/       # logo e mascote
-```
-
 ## Contato
 
 **WhatsApp:** (92) 99190-2330 · Brasil
