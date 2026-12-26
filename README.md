@@ -42,10 +42,6 @@ Este repositório contém a **landing page oficial** da empresa.
 - JavaScript puro, sem frameworks
 - GitHub Actions + GitHub Pages: deploy automático
 
-## Contato
-
-**WhatsApp:** (92) 99190-2330 · Brasil
-
 ---
 
 <div align="center">
