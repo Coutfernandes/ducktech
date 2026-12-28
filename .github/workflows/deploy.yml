@@ -31,6 +31,7 @@ jobs:
       # e prepara o deploy. Se não estiver, falha logo aqui com uma mensagem clara.
       - uses: actions/configure-pages@v5
       - run: npm ci          # instala exatamente as versões do package-lock.json
+      - run: npm test        # se um teste falhar, nada é publicado
       - run: npm run build   # gera a pasta dist/
       - uses: actions/upload-pages-artifact@v3
         with:
