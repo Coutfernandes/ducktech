@@ -2,64 +2,53 @@
 
 @theme {
   /* Fundos */
-  --color-duck-bg: #1B1B1A;      /* fundo da página (cinza escuro) */
-  --color-duck-card: #272726;    /* cards (cinza um tom acima do fundo) */
-  --color-duck-code: #222221;    /* janelas de código */
-
-  /* Cores da logo */
-  --color-duck-khaki: #B5AD7E;        /* cáqui do "TECH" */
-  --color-duck-khaki-light: #D6CE9C;  /* cáqui claro (ícones) */
-  --color-duck-khaki-tag: #C9C08D;    /* selos das seções */
-  --color-duck-yellow: #FFD21F;       /* amarelo do pato */
+  --color-duck-bg: #F2F0EA;      /* fundo da página (off-white) */
+  --color-duck-card: #FFFFFF;    /* cartões */
+  --color-duck-code: #141414;    /* blocos escuros */
 
   /* Textos */
-  --color-duck-muted: #9C9A90;  /* parágrafos */
-  --color-duck-soft: #CFCCC2;   /* textos de apoio */
+  --color-duck-ink: #141414;     /* títulos e texto principal */
+  --color-duck-muted: #5E5B52;   /* parágrafos */
+  --color-duck-soft: #3A3936;    /* textos de apoio */
+  --color-duck-on-dark: #A9A69B; /* parágrafos sobre fundo escuro */
+
+  /* Destaques */
+  --color-duck-red: #E0443A;      /* só decoração: barras, traços, círculos */
+  --color-duck-red-text: #C7362D; /* texto e botões sobre fundo claro */
+  --color-duck-red-dark: #E8554B; /* texto sobre fundo escuro */
+  --color-duck-khaki: #B5AD7E;    /* linhas e ícones; texto só sobre escuro */
+  --color-duck-yellow: #FFD21F;   /* amarelo do pato */
+
+  /* Sombra suave dos cartões */
+  --shadow-duck: 0 30px 60px -36px rgba(20, 20, 20, 0.35);
 
   /* Fontes */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html { scroll-behavior: smooth; }
-body { @apply bg-duck-bg text-white font-sans antialiased; }
+/* Bloco escuro: troca o valor das cores de texto só dentro dele. */
+.on-dark {
+  --color-duck-muted: var(--color-duck-on-dark);
+  --color-duck-soft: #CFCCC2;
+  color: var(--color-duck-bg);
+}
 
-/* Fundo: estrelas cadentes (HTML em <div class="stars">). Fixas atrás de tudo, sem cliques.
-   Cada estrela é uma linha fina com rastro (degradê) que cai na diagonal, de cima à
-   direita para baixo à esquerda. Ela só aparece no começo do ciclo; no resto do tempo
-   fica invisível, então poucas estrelas estão na tela ao mesmo tempo. */
-.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.stars span {
-  position: absolute;
-  width: var(--l);
-  height: 1px;
-  background: linear-gradient(to right, var(--color-duck-khaki-light), transparent);
-  border-radius: 9999px;
-  rotate: -45deg;        /* a ponta (esquerda) aponta para baixo */
-  opacity: 0;
-  animation: star-fall var(--t) linear infinite;
-  animation-delay: var(--d);
-}
-@keyframes star-fall {
-  0%   { translate: 0 0; opacity: 0; }
-  4%   { opacity: var(--o); }
-  22%  { translate: calc(var(--m) * -1) var(--m); opacity: 0; }
-  100% { translate: calc(var(--m) * -1) var(--m); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .stars { display: none; } }
+html { scroll-behavior: smooth; }
+body { @apply bg-duck-bg text-duck-ink font-sans antialiased; }
 
 /* Navbar ao rolar (atributo colocado por src/nav.js). */
 header[data-scrolled] {
-  background-color: rgba(27, 27, 26, 0.94);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+  background-color: rgba(242, 240, 234, 0.94);
+  border-bottom-color: rgba(20, 20, 20, 0.1);
+  box-shadow: 0 10px 30px -18px rgba(20, 20, 20, 0.35);
 }
 header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
-/* Acessibilidade: contorno cáqui em tudo que recebe foco pelo teclado (Tab).
+/* Acessibilidade: contorno vermelho em tudo que recebe foco pelo teclado (Tab).
    :focus-visible só aparece no teclado, não ao clicar com o mouse. */
 :focus-visible {
-  outline: 2px solid var(--color-duck-khaki-light);
+  outline: 3px solid var(--color-duck-red-text);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -71,46 +60,45 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11.5 items-center justify-center gap-2 rounded-lg px-5.5
-           text-sm font-semibold whitespace-nowrap;
+    @apply inline-flex min-h-11.5 items-center justify-center gap-2 rounded-xl border-2 px-5.5
+           text-sm font-bold whitespace-nowrap;
   }
-  .btn-primary   { @apply bg-white text-duck-bg; }
-  .btn-khaki     { @apply bg-duck-khaki text-duck-bg; }
-  .btn-secondary { @apply border border-white/12 bg-white/4 text-white; }
+  .btn-primary   { @apply border-duck-red-text bg-duck-red-text text-duck-card; }
+  .btn-secondary { @apply border-duck-ink bg-duck-bg text-duck-ink; }
 
   .nav-link {
-    @apply relative text-sm font-medium text-duck-muted transition-colors hover:text-white;
+    @apply relative text-sm font-medium text-duck-muted transition-colors hover:text-duck-ink;
   }
-  /* Link da seção atual: branco, com um traço cáqui embaixo. */
-  .nav-link[aria-current="true"] { @apply text-white; }
+  /* Link da seção atual: escuro, com um traço vermelho embaixo. */
+  .nav-link[aria-current="true"] { @apply text-duck-ink; }
   .nav-link[aria-current="true"]::after {
     content: "";
-    @apply absolute inset-x-0 -bottom-1.5 h-px bg-duck-khaki;
+    @apply absolute inset-x-0 -bottom-1.5 h-0.5 bg-duck-red;
   }
-  .mobile-link[aria-current="true"] { @apply text-duck-khaki-light; }
+  .mobile-link[aria-current="true"] { @apply text-duck-red-text; }
 
   /* ---------- Sistemas: lista com check ---------- */
   .check-list { @apply flex flex-col gap-3.5; }
   .check-list li {
-    @apply flex items-center gap-3 text-[15px] text-[#E2DFD5];
+    @apply flex items-center gap-3 text-[15px] text-duck-ink;
   }
   /* O ícone de check vem do CSS (::before), para não repetir o SVG em cada item.
      O SVG está embutido como "data URI" (o arquivo inteiro dentro da url). */
   .check-list li::before {
     content: "";
     @apply size-4.5 shrink-0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='9' cy='9' r='8' stroke='rgba(181,173,126,0.55)' stroke-width='1.2'/%3E%3Cpath d='M5.5 9.2l2.3 2.3 4.7-4.9' stroke='%23D6CE9C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='9' cy='9' r='8' stroke='%23B5AD7E' stroke-width='1.2'/%3E%3Cpath d='M5.5 9.2l2.3 2.3 4.7-4.9' stroke='%23C7362D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   /* ---------- Serviços: card, ícone, tags e link ---------- */
   .service-card {
-    @apply flex h-full flex-col gap-4 rounded-[14px] border border-white/8 bg-duck-card p-8;
+    @apply flex h-full flex-col gap-4 rounded-[14px] border border-duck-ink/8 bg-duck-card p-8;
   }
   .service-icon {
-    @apply inline-flex size-11 items-center justify-center rounded-[10px] border border-white/12 bg-white/3 text-white;
+    @apply inline-flex size-11 items-center justify-center rounded-[10px] border border-duck-ink/12 bg-duck-ink/3 text-duck-ink;
   }
   .service-tag {
-    @apply rounded-md border border-white/8 bg-white/4 px-2.75 py-1.25 text-xs text-[#B3B0A5];
+    @apply rounded-md border border-duck-ink/8 bg-duck-bg px-2.75 py-1.25 text-xs text-duck-muted;
   }
   .more-link {
     @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-sm font-semibold text-duck-soft;
@@ -118,10 +106,10 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
   /* ---------- Diferenciais: card com ícone à esquerda ---------- */
   .feature-card {
-    @apply flex h-full items-start gap-5 rounded-[14px] border border-white/8 bg-duck-card p-8;
+    @apply flex h-full items-start gap-5 rounded-[14px] border border-duck-ink/8 bg-duck-card p-8;
   }
   .feature-icon {
-    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-white/12 text-duck-khaki-light;
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-duck-ink/12 text-duck-ink;
   }
 
   /* ---------- Como trabalhamos: etapas ---------- */
@@ -178,19 +166,19 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   /* ---------- Atalho "Pular para o conteúdo" ---------- */
   /* Fica fora da tela e aparece no topo quando recebe foco (1º Tab da página). */
   .skip-link {
-    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-duck-bg focus:translate-y-0;
+    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-duck-ink px-4 py-2.5 text-sm font-semibold text-duck-bg focus:translate-y-0;
   }
 
   /* ---------- Menu do celular ---------- */
   .menu-toggle {
-    @apply inline-flex size-11 items-center justify-center rounded-lg border border-white/12 bg-white/4 text-white;
+    @apply inline-flex size-11 items-center justify-center rounded-lg border border-duck-ink/12 bg-duck-card text-duck-ink;
   }
   /* Troca ☰ por ✕ conforme o aria-expanded que o JS atualiza. */
   .menu-toggle[aria-expanded="true"] .menu-icon-open,
   .menu-toggle[aria-expanded="false"] .menu-icon-close { display: none; }
 
   .mobile-link {
-    @apply block border-b border-white/6 py-3.5 text-[15px] font-medium text-duck-soft transition-colors hover:text-white;
+    @apply block border-b border-duck-ink/8 py-3.5 text-[15px] font-medium text-duck-soft transition-colors hover:text-duck-ink;
   }
 
   /* ---------- Rodapé ---------- */
@@ -198,52 +186,11 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
     @apply pb-1 text-xs font-bold tracking-[0.14em];
   }
   .footer-link {
-    @apply self-start text-sm text-duck-muted transition-colors hover:text-white;
+    @apply self-start text-sm text-duck-muted transition-colors hover:text-duck-ink;
   }
 
-  /* ---------- Borda colorida animada dos cards ---------- */
-  /* Um pseudo-elemento (::before) desenha um anel de 1px por cima da borda do card.
-     O anel é um degradê cônico (cores em círculo) que gira devagar: vermelho,
-     amarelo, verde e cáqui, as mesmas cores das bolinhas das janelas de código. */
-  .card-border, .service-card, .feature-card {
-    position: relative;
-    transition: transform 0.25s ease;
-  }
-  .card-border:hover, .service-card:hover, .feature-card:hover {
-    transform: translateY(-4px);
-  }
-  /* Ícones dos cards acendem quando o mouse está no card. */
-  .service-icon, .feature-icon { transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease; }
-  .service-card:hover .service-icon, .feature-card:hover .feature-icon {
-    border-color: rgba(181, 173, 126, 0.6);
-    color: var(--color-duck-khaki-light);
-    background-color: rgba(181, 173, 126, 0.08);
-  }
-  .card-border::before, .service-card::before, .feature-card::before {
-    content: "";
-    position: absolute;
-    inset: -1px;                 /* cobre exatamente a borda de 1px do card */
-    border-radius: inherit;      /* acompanha o canto arredondado */
-    padding: 1px;                /* espessura do anel */
-    background: conic-gradient(from var(--card-angle),
-      #E5604F, #E8B93A, #5DB872, #B5AD7E, #E5604F);
-    opacity: 0;                  /* escondido até o mouse passar */
-    transition: opacity 0.3s ease;
-    pointer-events: none;        /* não atrapalha cliques nos botões */
-    /* A máscara recorta o miolo: sobra só a borda colorida. */
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    animation: card-spin 8s linear infinite;
-    animation-play-state: paused; /* só gira quando está visível */
-  }
-  /* Mostra o anel no hover ou quando um link/botão do card recebe foco (teclado). */
-  .card-border:hover::before, .service-card:hover::before, .feature-card:hover::before,
-  .card-border:focus-within::before, .service-card:focus-within::before, .feature-card:focus-within::before {
-    opacity: 0.8;
-    animation-play-state: running;
-  }
+  /* ---------- Cartões: sombra suave ---------- */
+  .card-border, .service-card, .feature-card { @apply shadow-duck; }
 
   /* ---------- Seções que surgem ao rolar (classes aplicadas por src/reveal.js) ---------- */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -306,15 +253,6 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   50% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
 }
 
-/* @property ensina o navegador que --card-angle é um ângulo; sem isso ele não
-   conseguiria animar a variável (trataria como texto) e o anel não giraria. */
-@property --card-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes card-spin { to { --card-angle: 360deg; } }
-
 /* O brilho usa `currentColor`, ou seja, a própria cor da bolinha. */
 @keyframes win-dot {
   0%, 100% { opacity: 0.55; transform: scale(1);   box-shadow: 0 0 0 0 transparent; }
@@ -334,10 +272,7 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 @media (prefers-reduced-motion: reduce) {
   .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
   .win-dot { opacity: 1; }
-  .card-border, .service-card, .feature-card { transition: none; }
-  .card-border:hover, .service-card:hover, .feature-card:hover { transform: none; }
   .flow-pulse, .step-number { animation: none; }
   .flow-pulse { display: none; }
-  .card-border::before, .service-card::before, .feature-card::before { animation: none; }
   .arch-bar { width: 100%; }
 }

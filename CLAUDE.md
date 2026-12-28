@@ -54,7 +54,7 @@ docs/duck-tech-logo-pato.svg     # mascote grande (246 KB: otimizar antes de pub
 docs/duck-head.png               # usado pelo protótipo
 ```
 
-## Design system claro (alvo; aplicado a partir do F04)
+## Design system claro (tokens em `src/style.css`; blocos escuros usam a classe `.on-dark`)
 
 | Uso | Cor |
 |---|---|
@@ -91,9 +91,9 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 - [x] **F01** Testes e CI
 - [x] **F02** Referência e documentação
 - [x] **F03** Correções de links (botão de serviços e "Sistemas" no rodapé)
-- [ ] **F04** Base visual (cores, fontes, botões, títulos, foco)
+- [x] **F04** Base visual (cores, fontes, botões, cartões, foco)
 - [ ] **F05** Topo (menu, chamada, pato; sem "STACK", GIF e esfera)
-- [ ] **F06** Sobre
+- [ ] **F06** Sobre (e o estilo de título em duas partes, usado até o F11)
 - [ ] **F07** Sistemas
 - [ ] **F08** Serviços
 - [ ] **F09** Diferenciais
