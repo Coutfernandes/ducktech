@@ -72,6 +72,17 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .title-bar { @apply w-1.5 shrink-0 rounded-full bg-duck-red lg:w-2; }
   .title-split { @apply leading-[1.05] tracking-[-0.035em] uppercase; }
 
+  /* ---------- Cabeçalho das seções ---------- */
+  .eyebrow { @apply font-mono text-xs tracking-[0.14em] text-duck-red-text sm:text-sm; }
+  .section-title { @apply text-[30px] sm:text-4xl lg:text-[54px]; }
+  /* Número gigante esmaecido ao fundo (01 a 06). */
+  .section-mark {
+    @apply pointer-events-none absolute top-8 right-4 text-[140px] leading-[0.8] font-bold tracking-[-0.06em] text-duck-ink/6 select-none lg:text-[300px];
+  }
+  /* Item de lista com quadradinho vermelho. */
+  .square-item { @apply flex items-center gap-3 text-base font-semibold; }
+  .square-item::before { content: ""; @apply size-3 shrink-0 rounded-[3px] bg-duck-red; }
+
   /* Palavra circulada: o SVG é esticado por cima da palavra. */
   .circled { @apply relative inline-block; }
   .circled svg {
