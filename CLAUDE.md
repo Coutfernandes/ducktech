@@ -3,96 +3,100 @@
 Landing page da **Duck Tech**, empresa de sites, plataformas e sistemas web fundada em 2026 por Matheus Fernandes e Marcos Fernandes.
 Stack: **Vite (template vanilla) + Tailwind CSS v4 (`@tailwindcss/vite`) + JavaScript puro**. Sem React, sem outras bibliotecas sem pedir antes.
 
-A referência visual aprovada está em `docs/prototipo-duck-tech.html` (protótipo feito no Claude Design). Use-o como fonte da verdade para textos, espaçamentos, tamanhos e cores. Ele usa uma sintaxe de template própria (`{{ ... }}`, `<sc-for>`, `<sc-if>`, `class Component extends DCLogic`): **não copie essa sintaxe**, traduza para HTML estático + classes Tailwind + JS em `src/`.
+**Em andamento:** refatoração do estilo escuro para o **estilo claro**. A referência visual é `docs/prototipo-site-claro.html` (desktop, 1440px). É só referência: **não copie o arquivo para produção**, aplique o estilo na estrutura do projeto. O protótipo antigo (`docs/prototipo-duck-tech.html`) fica apenas como histórico.
 
 ## Como trabalhar comigo (obrigatório)
 
-- Eu desenvolvo no **Windows (PowerShell + VS Code)**. Comandos sempre para PowerShell (`python`, não `python3`; `npm run dev`).
-- Ainda estou aprendendo: **explique o que cada trecho faz** e o porquê. Se usar algo novo (biblioteca, API do navegador, recurso do Tailwind), explique e diga como instalar.
-- Construímos **em partes**. Ao fim de cada parte: resuma **onde estamos, o que foi feito e o que vem a seguir**, e **espere meu ok** antes de seguir.
-- Roteiro de cada parte: **testar tudo** (`npm run dev` + conferir no navegador, desktop e modo celular, console sem erros) → **revisar o código** (`git diff`) → **commitar** com mensagem no padrão Conventional Commits em português (ex.: `feat: seção sobre com mapa da arquitetura`) → **conferir a referência do commit** (`git log --oneline -1`). Avançar com calma.
-- **Não faça commit nem push sem eu pedir.** Mostre o comando, eu rodo ou autorizo.
-- Tom educado e calmo.
+- Eu desenvolvo no **Windows (PowerShell + VS Code)**. Comandos sempre para PowerShell (`python`, não `python3`).
+- Ainda estou aprendendo: **explique cada mudança de código linha a linha**, com o raciocínio. Se precisar instalar algo, explique o que é, por que é necessário e o comando.
+- **Uma etapa por vez**, em passos pequenos. Ao fim de cada uma, espere meu OK ("ok", "vamos" ou "concordo").
+- Toda resposta termina com "O que fizemos agora" e "Onde estamos". Avalie cada etapa quanto à facilidade de uso e à segurança.
+- Tom calmo, em português.
+- Mantenha documentação, protótipo e código alinhados.
+- **Não faça commit, push nem merge sem eu pedir.**
+
+## Git e testes
+
+- Branches: `main` (publica o site), `develop` e `feature/Fxx-nome`, criada a partir de `develop`. PR com base `develop`.
+- Publicação: um único PR `develop → main` no final, só quando eu pedir.
+- Conventional Commits em português (`feat`, `fix`, `style`, `chore`, `test`, `ci`, `docs`), com `Refs: Fxx` no corpo. Um commit por assunto.
+- `git add` sempre por nome de arquivo (nunca `.` nem `-A`).
+- Antes de cada commit: `git status`, `git --no-pager diff`, `git diff --staged --stat`, `git diff --check`.
+- Teste primeiro (falhando), depois o código. Prove que o teste protege com uma quebra proposital e reverta. Suíte inteira antes de cada commit.
+- Merge só com o CI verde.
 
 ## Comandos
 
 ```powershell
 npm install        # instala dependências
+npm test           # testes (node:test + node-html-parser)
 npm run dev        # servidor local em http://localhost:5173
 npm run build      # gera a versão de produção em dist/
 npm run preview    # testa a build localmente
 ```
 
-**Site no ar:** https://coutfernandes.github.io/ducktech/ — publicado pelo GitHub Actions (`.github/workflows/deploy.yml`) a cada `git push` na `main`. O `vite.config.js` usa `base: './'` (caminhos relativos) por causa da subpasta `/ducktech/`.
-
-**Commits:** sempre um commit por assunto, nunca misturar mudanças diferentes.
+**Site no ar:** https://coutfernandes.github.io/ducktech/ — `.github/workflows/deploy.yml` testa, gera e publica a cada push na `main`. `.github/workflows/ci.yml` testa os PRs. O `vite.config.js` usa `base: './'` por causa da subpasta `/ducktech/`.
 
 ## Estrutura
 
 ```
-index.html              # página inteira (seções em ordem)
-vite.config.js          # plugin @tailwindcss/vite
-public/img/duck-head.png      # cabeça do pato (navbar, rodapé, centro do mapa, favicon)
-public/img/duck-mascote.png   # pato de boné com notebook sentado sobre o logo (card de contato; 480px, fundo preto, usa mix-blend-lighten)
-src/style.css           # @import "tailwindcss" + @theme (tokens) + @layer components
-src/main.js             # links do WhatsApp (data-wa) + inicialização dos módulos
-src/hero-sphere.js      # esfera de partículas do hero (Canvas 2D)
-docs/prototipo-duck-tech.html  # protótipo de referência
+index.html                  # página inteira (seções em ordem)
+src/style.css               # Tailwind + @theme (tokens) + @layer components
+src/main.js                 # links do WhatsApp (data-wa) + inicialização dos módulos
+src/nav.js                  # navbar ao rolar e link da seção atual
+src/mobile-menu.js          # menu do celular
+src/reveal.js               # seções surgindo ao rolar
+src/hero-sphere.js          # esfera do hero (sai no F05)
+public/img/                 # imagens publicadas
+test/                       # testes
+docs/prototipo-site-claro.html   # referência visual atual
+docs/duck-tech-logo-pato.svg     # mascote grande (246 KB: otimizar antes de publicar)
+docs/duck-head.png               # usado pelo protótipo
 ```
 
-## Design system (já está em `src/style.css`)
+## Design system claro (alvo; aplicado a partir do F04)
 
-Tokens `@theme`:
-- Fundos: `duck-bg #0A0A0A` (página), `duck-card #141413` (cards), `duck-code #0E0E0D` (janelas de código)
-- Marca: `duck-khaki #B5AD7E` (destaque principal, "TECH" da logo), `duck-khaki-light #D6CE9C` (ícones), `duck-khaki-tag #C9C08D` (selos de seção), `duck-yellow #FFD21F` (uso mínimo)
-- Texto: branco (títulos), `duck-muted #9C9A90` (parágrafos), `duck-soft #CFCCC2` (apoio)
-- Fontes: `font-sans` = Plus Jakarta Sans, `font-mono` = JetBrains Mono (Google Fonts no `<head>`)
+| Uso | Cor |
+|---|---|
+| Fundo da página (off-white) | `#F2F0EA` |
+| Texto e blocos escuros | `#141414` |
+| Texto secundário | `#5E5B52` (sobre escuro: `#A9A69B`) |
+| Vermelho decorativo (barras, círculos, traços) | `#E0443A` |
+| Vermelho em texto e botões sobre claro | `#C7362D` |
+| Vermelho em texto sobre escuro | `#E8554B` |
+| Cáqui (linhas e ícones; não usar em texto sobre claro) | `#B5AD7E` |
 
-Componentes (`@layer components`): `.btn`, `.btn-primary` (branco), `.btn-khaki`, `.btn-secondary` (translúcido + borda), `.nav-link`.
+O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em texto (3,6:1 no off-white; 4,2:1 com branco). Por isso os dois tons extras.
 
-Regras visuais decididas (não mudar sem eu pedir):
-- **Botões sem animação** (sem shimmer, sem elevação, sem glow).
-- **Todo texto alinhado à esquerda** (nada centralizado, inclusive cabeçalhos de seção e etapas).
-- Títulos: H1 `50px` desktop / `38px` celular; H2 de seção `34px` / `28px`; `line-height 1.2`, `tracking -0.025em`, bold.
-- Selo de seção: `12px`, semibold, `tracking 0.16em`, caixa alta, cor `duck-khaki-tag`.
-- Cards: `bg-duck-card`, `border border-white/8`, `rounded-[14px]`, `p-8`. Cards da mesma linha com **mesma altura** (grid) e botão/link preso na base (`mt-auto`).
-- Paleta sóbria: preto + cáqui. Nada de neon, gradientes chamativos ou índigo.
-- Container: `max-w-[1240px] mx-auto px-6`; seções com `py` ~96px no desktop.
-- Contraste mínimo 4.5:1 no texto; `aria-hidden="true"` em SVG decorativo; animações respeitam `prefers-reduced-motion`.
+- Fontes (Google Fonts): **Space Grotesk** (textos) e **JetBrains Mono** (rótulos).
+- Títulos de seção em duas partes (negrito + fina), em caixa alta, com barra vermelha ao lado e número gigante esmaecido ao fundo (01 a 06).
+- Linha curva cáqui, palavra circulada e cartões brancos com sombra suave.
+- Diferenciais: faixa escura com onda no topo, **sem** o bloco "Nosso compromisso".
 
-WhatsApp: todo botão de ação é `<a href="https://wa.me/5592991902330" target="_blank" rel="noopener" data-wa="MENSAGEM">`. O `main.js` monta o link com `encodeURIComponent`. Cada botão tem mensagem própria do contexto (ver protótipo).
+## Regras
+
+- **Manter os textos atuais** do site, mesmo onde o protótipo traz outros.
+- Circular **"propósito"** (topo) e **"ideia"** (contato).
+- Pato do topo: SVG leve com flutuação suave, parado em `prefers-reduced-motion`. Sem `duck-animado.gif`.
+- Do conteúdo novo do protótipo, entra só o botão "Começar um projeto" em "Como funciona" (mensagem: "Olá, equipe Duck Tech! Gostaria de começar um projeto com vocês."). Cargos dos fundadores, balões de conversa, Instagram e cidade só entram se eu confirmar.
+- Manter o menu do celular e o "Pular para o conteúdo", que o protótipo não tem. Manter o id `#como-funciona`.
+- Botões sem animação. Texto alinhado à esquerda.
+- Funcionar em 360px, 768px e 1440px, sem rolagem horizontal.
+- Contraste mínimo 4.5:1 no texto, foco visível no teclado, `alt` nas imagens, `aria-hidden="true"` no que é decorativo.
+- WhatsApp: `<a href="https://wa.me/5592991902330" target="_blank" rel="noopener" data-wa="MENSAGEM">`. O `main.js` monta o link. Número e mensagens não mudam.
+- Nenhum segredo ou dado pessoal no código.
 
 ## Progresso
 
-- [x] **Parte 1** — Vite + Tailwind v4 + tokens + fontes
-- [x] **Parte 2** — Navbar fixa (pato + "DUCK **TECH**" + links + botão) e Hero ("Sua ideia tem propósito. Nós a tornamos tecnologia." + esfera de partículas em `src/hero-sphere.js`)
-- [x] **Parte 3** — Sobre (`#sobre`) com mapa animado da arquitetura
-- [x] **Parte 4** — Sistemas & Soluções (`#sistemas`) e Serviços (`#servicos`)
-- [x] **Parte 5** — Diferenciais (`#diferenciais`) e Como trabalhamos (`#como-funciona`)
-- [x] **Parte 6** — Card de contato (`#contato`) e rodapé
-- [x] **Parte 7** — Menu hambúrguer no celular, acessibilidade (skip link, foco visível, contraste), SEO (meta description, Open Graph) e deploy no GitHub Pages
-
-## Especificação das partes restantes (detalhes exatos no protótipo)
-
-### Parte 3 — Sobre
-- 2 colunas. Esquerda: selo `SOBRE A DUCK TECH`, H2 "Tecnologia com propósito, design com identidade.", parágrafo institucional (fundação em 2026 por Matheus e Marcos Fernandes), 3 pílulas com borda (`Soluções 100% personalizadas`, `Acompanhamento próximo`, `Foco em resultado`).
-- Direita: **mapa animado da arquitetura**, sem card/borda/fundo em volta:
-  - Linha mono `~/duck-tech/arquitetura` (com "arquitetura" em `duck-khaki-light`). Sem selo "Camada segura".
-  - Área de ~400px de altura, **sem fundo pontilhado**. Centro: cabeça do pato num círculo `104px` (`bg-duck-bg`, borda `duck-khaki`, glow) com 2 anéis pulsando (scale .8→1.7, fade, 3s, defasados 1.5s).
-  - 4 módulos posicionados nos cantos (18%/82% x 21%/79%), flutuando ±6px (6s, alternados): Interface (React • Next.js), API & regras (Node.js • TypeScript), Dados (PostgreSQL), Monitoramento (Logs e alertas). Cada um: ícone 32px com borda cáqui, título 14px, subtítulo 11px.
-  - Um `<svg>` decorativo atrás com 4 curvas Bézier dos módulos ao centro, `stroke-dasharray 4 7` animado (dados "trafegando"; as de baixo em sentido inverso).
-  - Abaixo, janela de código `duck-tech / projeto.ts` (3 bolinhas cinza, `bg-duck-code`): `01 const site = DuckTech()`, `02 buildSolution("web")`, `03 design + code`, `04 deploy` + barra de progresso cáqui enchendo em loop. **Sem cursor piscando** (removido a pedido).
-  - Keyframes em `@layer`/CSS próprio; desativar com `prefers-reduced-motion`.
-- Abaixo: grid de 3 cards (01 Inovação, 02 Tecnologia, 03 Conexão) com número em `duck-khaki-tag`.
-
-### Parte 4 — Sistemas & Soluções + Serviços
-- Sistemas: cabeçalho (selo, H2 "Sistemas desenvolvidos para a sua operação.", subtítulo). 3 cards verticais com check-list e botão "Solicitar demonstração" na base: **Sistemas de PDV** (Estacionamento, Supermercado, Farmácia, Restaurante, Posto de Gasolina), **Sistemas Web** (Clínica Médica, Clínica de Odontologia, Clínica de Pets) — **card central em destaque**: borda `duck-khaki` + glow suave e botão `.btn-khaki`, **sem selo "EM DESTAQUE"** —, **Landing Pages** (Eventos, Shows, Palestras, Portfólio, Seminários).
-- Serviços: cabeçalho + grid 2x2 de cards: ícone 44px, número, título, descrição, tags pequenas e link "Saber mais →" (estático) com `data-wa` próprio. 01 Sites institucionais e Landing Pages, 02 Plataformas Web e SaaS, 03 Sistemas Web Personalizados, 04 Manutenção e Suporte.
-
-### Parte 5 — Diferenciais + Como trabalhamos
-- Diferenciais: cabeçalho + faixa "NOSSO COMPROMISSO" (box com borda fina, divisória vertical) + grid 2x2 (ícone à esquerda): Design sob medida, Performance e escalabilidade, Comunicação direta, Suporte contínuo.
-- Como trabalhamos: cabeçalho + 3 etapas (01 Briefing e descoberta, 02 Design e desenvolvimento, 03 Entrega e suporte), círculo numerado 56px com borda cáqui, **alinhadas à esquerda**, ligadas por uma linha horizontal sutil (gradiente cáqui) do centro do primeiro ao centro do último círculo (some no celular). Botão `.btn-khaki` "Começar um projeto" à esquerda.
-
-### Parte 6 — Contato + Rodapé
-- Card de contato no **estilo janela de código**, `max-w-[1040px]` centralizado: barra `duck-tech / contato.ts` com 3 bolinhas; corpo em 2 colunas (texto | mascote 240px (pato com notebook) encostado na base). Sem a linha "01 // vamos começar". H2 "Sua próxima ideia merece sair do papel." (**sem cursor piscando**), parágrafo, botões "Começar um projeto" (primário) e "Falar com a equipe" (secundário), e `contato: (92) 99190-2330` em mono.
-- Rodapé 4 colunas: DUCK TECH (pato + descrição), NAVEGAÇÃO, SERVIÇOS, CONTATO ((92) 99190-2330, Brasil). Linha inferior: `© 2026 Duck Tech. Todos os direitos reservados.` | `Privacidade | Termos | Feito com tecnologia e identidade.`
+- [x] **F01** Testes e CI
+- [x] **F02** Referência e documentação
+- [ ] **F03** Correções de links (botão de serviços e "Sistemas" no rodapé)
+- [ ] **F04** Base visual (cores, fontes, botões, títulos, foco)
+- [ ] **F05** Topo (menu, chamada, pato; sem "STACK", GIF e esfera)
+- [ ] **F06** Sobre
+- [ ] **F07** Sistemas
+- [ ] **F08** Serviços
+- [ ] **F09** Diferenciais
+- [ ] **F10** Como funciona
+- [ ] **F11** Contato e rodapé
+- [ ] **F12** Revisão final (responsivo, acessibilidade, documentação, versão das GitHub Actions)
