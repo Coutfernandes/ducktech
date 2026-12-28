@@ -41,7 +41,6 @@ test('as mensagens prontas continuam as mesmas', () => {
   const expected = [
     'Gostaria de solicitar um orçamento.',
     'Vim pelo site e gostaria de solicitar um orçamento para o meu projeto.',
-    'Gostaria de conhecer melhor os serviços de vocês.',
     'Gostaria de solicitar uma demonstração dos Sistemas de PDV.',
     'Gostaria de solicitar uma demonstração dos Sistemas Web.',
     'Gostaria de solicitar uma demonstração das Landing Pages.',
@@ -53,4 +52,20 @@ test('as mensagens prontas continuam as mesmas', () => {
     'Gostaria de falar com a equipe.',
   ].map((text) => prefix + text).sort()
   assert.deepEqual(messages, expected)
+})
+
+test('"Conhecer nossos serviços" rola até #servicos, sem abrir o WhatsApp nem nova aba', () => {
+  const button = page.querySelectorAll('a').find((a) => a.text.trim() === 'Conhecer nossos serviços')
+  assert.ok(button, 'botão não encontrado')
+  assert.equal(button.getAttribute('href'), '#servicos')
+  assert.equal(button.getAttribute('target'), undefined)
+  assert.equal(button.getAttribute('data-wa'), undefined)
+})
+
+test('o rodapé tem todos os links do menu principal', () => {
+  const hrefs = (selector) => page.querySelectorAll(selector).map((a) => a.getAttribute('href'))
+  const menu = hrefs('header a.nav-link')
+  const footer = hrefs('footer nav a')
+  assert.ok(menu.length > 0, 'menu não encontrado')
+  for (const href of menu) assert.ok(footer.includes(href), `falta ${href} no rodapé`)
 })

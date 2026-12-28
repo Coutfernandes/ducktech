@@ -90,7 +90,7 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 
 - [x] **F01** Testes e CI
 - [x] **F02** Referência e documentação
-- [ ] **F03** Correções de links (botão de serviços e "Sistemas" no rodapé)
+- [x] **F03** Correções de links (botão de serviços e "Sistemas" no rodapé)
 - [ ] **F04** Base visual (cores, fontes, botões, títulos, foco)
 - [ ] **F05** Topo (menu, chamada, pato; sem "STACK", GIF e esfera)
 - [ ] **F06** Sobre
