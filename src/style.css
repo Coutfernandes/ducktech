@@ -66,6 +66,29 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .btn-primary   { @apply border-duck-red-text bg-duck-red-text text-duck-card; }
   .btn-secondary { @apply border-duck-ink bg-duck-bg text-duck-ink; }
 
+  .btn-lg { @apply min-h-14 rounded-xl px-7 text-base lg:text-lg; }
+
+  /* ---------- Título em duas partes (negrito + fina) com barra vermelha ---------- */
+  .title-bar { @apply w-1.5 shrink-0 rounded-full bg-duck-red lg:w-2; }
+  .title-split { @apply leading-[1.05] tracking-[-0.035em] uppercase; }
+
+  /* Palavra circulada: o SVG é esticado por cima da palavra. */
+  .circled { @apply relative inline-block; }
+  .circled svg {
+    @apply pointer-events-none absolute -top-[16%] -left-[6%] h-[132%] w-[112%] overflow-visible text-duck-red;
+  }
+
+  /* ---------- Topo: enfeites, pato e cartões ---------- */
+  .hero-mark {
+    @apply pointer-events-none absolute top-10 -right-10 text-[220px] leading-[0.8] font-bold tracking-[-0.06em] text-duck-ink/6 select-none lg:text-[520px];
+  }
+  .hero-curve { @apply pointer-events-none absolute inset-0 size-full text-duck-khaki; }
+  .hero-cards { @apply relative z-10 flex w-full max-w-130 items-start justify-center gap-1.5 px-1 sm:gap-2; }
+  .hero-card {
+    @apply flex min-w-0 flex-1 flex-col gap-2 rounded-2xl bg-duck-card p-2 shadow-duck sm:gap-3 sm:p-4;
+  }
+  .duck-float { animation: duck-float 5s ease-in-out infinite; }
+
   .nav-link {
     @apply relative text-sm font-medium text-duck-muted transition-colors hover:text-duck-ink;
   }
@@ -269,7 +292,13 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 @keyframes arch-bar   { 0% { width: 0; } 70%, 100% { width: 100%; } }
 
 /* Quem pediu ao sistema "menos movimento" vê tudo parado (barra cheia). */
+@keyframes duck-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .duck-float { animation: none; }
   .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
   .win-dot { opacity: 1; }
   .flow-pulse, .step-number { animation: none; }

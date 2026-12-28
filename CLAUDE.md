@@ -46,7 +46,6 @@ src/main.js                 # links do WhatsApp (data-wa) + inicialização dos 
 src/nav.js                  # navbar ao rolar e link da seção atual
 src/mobile-menu.js          # menu do celular
 src/reveal.js               # seções surgindo ao rolar
-src/hero-sphere.js          # esfera do hero (sai no F05)
 public/img/                 # imagens publicadas
 test/                       # testes
 docs/prototipo-site-claro.html   # referência visual atual
@@ -92,8 +91,8 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 - [x] **F02** Referência e documentação
 - [x] **F03** Correções de links (botão de serviços e "Sistemas" no rodapé)
 - [x] **F04** Base visual (cores, fontes, botões, cartões, foco)
-- [ ] **F05** Topo (menu, chamada, pato; sem "STACK", GIF e esfera)
-- [ ] **F06** Sobre (e o estilo de título em duas partes, usado até o F11)
+- [x] **F05** Topo (menu, chamada, pato; sem "STACK", GIF e esfera)
+- [ ] **F06** Sobre (reusa o título em duas partes criado no F05, assim como F07 a F11)
 - [ ] **F07** Sistemas
 - [ ] **F08** Serviços
 - [ ] **F09** Diferenciais
