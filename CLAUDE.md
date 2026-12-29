@@ -95,7 +95,7 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 - [x] **F06** Sobre (reusa o título em duas partes criado no F05, assim como F07 a F11)
 - [x] **F07** Sistemas
 - [x] **F08** Serviços
-- [ ] **F09** Diferenciais
+- [x] **F09** Diferenciais
 - [ ] **F10** Como funciona
 - [ ] **F11** Contato e rodapé
 - [ ] **F12** Revisão final (responsivo, acessibilidade, documentação, versão das GitHub Actions)
