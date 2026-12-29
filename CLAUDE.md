@@ -93,7 +93,7 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 - [x] **F04** Base visual (cores, fontes, botões, cartões, foco)
 - [x] **F05** Topo (menu, chamada, pato; sem "STACK", GIF e esfera)
 - [x] **F06** Sobre (reusa o título em duas partes criado no F05, assim como F07 a F11)
-- [ ] **F07** Sistemas
+- [x] **F07** Sistemas
 - [ ] **F08** Serviços
 - [ ] **F09** Diferenciais
 - [ ] **F10** Como funciona
