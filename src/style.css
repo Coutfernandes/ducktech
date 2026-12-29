@@ -64,6 +64,7 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
            text-sm font-bold whitespace-nowrap;
   }
   .btn-primary   { @apply border-duck-red-text bg-duck-red-text text-duck-card; }
+  .btn-dark      { @apply border-duck-ink bg-duck-ink text-duck-bg; }
   .btn-secondary { @apply border-duck-ink bg-duck-bg text-duck-ink; }
 
   .btn-lg { @apply min-h-14 rounded-xl px-7 text-base lg:text-lg; }
@@ -111,18 +112,25 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   }
   .mobile-link[aria-current="true"] { @apply text-duck-red-text; }
 
-  /* ---------- Sistemas: lista com check ---------- */
-  .check-list { @apply flex flex-col gap-3.5; }
-  .check-list li {
-    @apply flex items-center gap-3 text-[15px] text-duck-ink;
-  }
-  /* O ícone de check vem do CSS (::before), para não repetir o SVG em cada item.
-     O SVG está embutido como "data URI" (o arquivo inteiro dentro da url). */
-  .check-list li::before {
-    content: "";
-    @apply size-4.5 shrink-0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='9' cy='9' r='8' stroke='%23B5AD7E' stroke-width='1.2'/%3E%3Cpath d='M5.5 9.2l2.3 2.3 4.7-4.9' stroke='%23C7362D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
+  /* ---------- Sistemas: cartões ---------- */
+  .system-card { @apply flex h-full flex-col gap-5 rounded-[22px] bg-duck-card p-6.5; }
+  /* Destaque: contorno vermelho e, no computador, um pouco mais alto. */
+  .card-featured { @apply outline-3 -outline-offset-3 outline-duck-red lg:-translate-y-4; }
+  .pill { @apply rounded-full bg-duck-bg px-3.5 py-1.5 text-sm font-medium; }
+
+  /* Telinhas desenhadas só com CSS (decorativas). */
+  .mock { @apply overflow-hidden rounded-[18px] bg-duck-code; }
+  .mock-bar { @apply flex gap-2 border-b border-white/8 px-4 py-3; }
+  .mock-dot { @apply size-2.5 rounded-full bg-duck-red; }
+  .mock-dot:nth-child(2) { @apply bg-duck-khaki; }
+  .mock-dot:nth-child(3) { background-color: #3A3936; }
+  .mock-body { @apply h-37 p-4; }
+  .mock-line { @apply block h-3 rounded-md bg-white/16; }
+  .mock-row { @apply flex justify-between gap-2.5 rounded-lg bg-white/5 p-2.5; }
+  .mock-panel { @apply flex flex-col gap-2.5 rounded-[10px] bg-white/5 p-3; }
+  .mock-off { @apply bg-white/7; }
+  .mock-khaki { @apply bg-duck-khaki; }
+  .mock-red { @apply bg-duck-red; }
 
   /* ---------- Serviços: card, ícone, tags e link ---------- */
   .service-card {
