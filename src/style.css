@@ -2,64 +2,53 @@
 
 @theme {
   /* Fundos */
-  --color-duck-bg: #1B1B1A;      /* fundo da página (cinza escuro) */
-  --color-duck-card: #272726;    /* cards (cinza um tom acima do fundo) */
-  --color-duck-code: #222221;    /* janelas de código */
-
-  /* Cores da logo */
-  --color-duck-khaki: #B5AD7E;        /* cáqui do "TECH" */
-  --color-duck-khaki-light: #D6CE9C;  /* cáqui claro (ícones) */
-  --color-duck-khaki-tag: #C9C08D;    /* selos das seções */
-  --color-duck-yellow: #FFD21F;       /* amarelo do pato */
+  --color-duck-bg: #F2F0EA;      /* fundo da página (off-white) */
+  --color-duck-card: #FFFFFF;    /* cartões */
+  --color-duck-code: #141414;    /* blocos escuros */
 
   /* Textos */
-  --color-duck-muted: #9C9A90;  /* parágrafos */
-  --color-duck-soft: #CFCCC2;   /* textos de apoio */
+  --color-duck-ink: #141414;     /* títulos e texto principal */
+  --color-duck-muted: #5E5B52;   /* parágrafos */
+  --color-duck-soft: #3A3936;    /* textos de apoio */
+  --color-duck-on-dark: #A9A69B; /* parágrafos sobre fundo escuro */
+
+  /* Destaques */
+  --color-duck-red: #E0443A;      /* só decoração: barras, traços, círculos */
+  --color-duck-red-text: #C7362D; /* texto e botões sobre fundo claro */
+  --color-duck-red-dark: #E8554B; /* texto sobre fundo escuro */
+  --color-duck-khaki: #B5AD7E;    /* linhas e ícones; texto só sobre escuro */
+  --color-duck-yellow: #FFD21F;   /* amarelo do pato */
+
+  /* Sombra suave dos cartões */
+  --shadow-duck: 0 30px 60px -36px rgba(20, 20, 20, 0.35);
 
   /* Fontes */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html { scroll-behavior: smooth; }
-body { @apply bg-duck-bg text-white font-sans antialiased; }
+/* Bloco escuro: troca o valor das cores de texto só dentro dele. */
+.on-dark {
+  --color-duck-muted: var(--color-duck-on-dark);
+  --color-duck-soft: #CFCCC2;
+  color: var(--color-duck-bg);
+}
 
-/* Fundo: estrelas cadentes (HTML em <div class="stars">). Fixas atrás de tudo, sem cliques.
-   Cada estrela é uma linha fina com rastro (degradê) que cai na diagonal, de cima à
-   direita para baixo à esquerda. Ela só aparece no começo do ciclo; no resto do tempo
-   fica invisível, então poucas estrelas estão na tela ao mesmo tempo. */
-.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.stars span {
-  position: absolute;
-  width: var(--l);
-  height: 1px;
-  background: linear-gradient(to right, var(--color-duck-khaki-light), transparent);
-  border-radius: 9999px;
-  rotate: -45deg;        /* a ponta (esquerda) aponta para baixo */
-  opacity: 0;
-  animation: star-fall var(--t) linear infinite;
-  animation-delay: var(--d);
-}
-@keyframes star-fall {
-  0%   { translate: 0 0; opacity: 0; }
-  4%   { opacity: var(--o); }
-  22%  { translate: calc(var(--m) * -1) var(--m); opacity: 0; }
-  100% { translate: calc(var(--m) * -1) var(--m); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .stars { display: none; } }
+html { scroll-behavior: smooth; }
+body { @apply bg-duck-bg text-duck-ink font-sans antialiased; }
 
 /* Navbar ao rolar (atributo colocado por src/nav.js). */
 header[data-scrolled] {
-  background-color: rgba(27, 27, 26, 0.94);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+  background-color: rgba(242, 240, 234, 0.94);
+  border-bottom-color: rgba(20, 20, 20, 0.1);
+  box-shadow: 0 10px 30px -18px rgba(20, 20, 20, 0.35);
 }
 header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
-/* Acessibilidade: contorno cáqui em tudo que recebe foco pelo teclado (Tab).
+/* Acessibilidade: contorno vermelho em tudo que recebe foco pelo teclado (Tab).
    :focus-visible só aparece no teclado, não ao clicar com o mouse. */
 :focus-visible {
-  outline: 2px solid var(--color-duck-khaki-light);
+  outline: 3px solid var(--color-duck-red-text);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -71,106 +60,110 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11.5 items-center justify-center gap-2 rounded-lg px-5.5
-           text-sm font-semibold whitespace-nowrap;
+    @apply inline-flex min-h-11.5 items-center justify-center gap-2 rounded-xl border-2 px-5.5
+           text-sm font-bold whitespace-nowrap;
   }
-  .btn-primary   { @apply bg-white text-duck-bg; }
-  .btn-khaki     { @apply bg-duck-khaki text-duck-bg; }
-  .btn-secondary { @apply border border-white/12 bg-white/4 text-white; }
+  .btn-primary   { @apply border-duck-red-text bg-duck-red-text text-duck-card; }
+  .btn-dark      { @apply border-duck-ink bg-duck-ink text-duck-bg; }
+  .btn-secondary { @apply border-duck-ink bg-duck-bg text-duck-ink; }
+
+  .btn-lg { @apply min-h-14 rounded-xl px-7 text-base lg:text-lg; }
+
+  /* ---------- Título em duas partes (negrito + fina) com barra vermelha ---------- */
+  .title-bar { @apply w-1.5 shrink-0 rounded-full bg-duck-red lg:w-2; }
+  .title-split { @apply leading-[1.05] tracking-[-0.035em] uppercase; }
+
+  /* ---------- Cabeçalho das seções ---------- */
+  .eyebrow { @apply font-mono text-xs tracking-[0.14em] text-duck-red-text sm:text-sm; }
+  .section-title { @apply text-[30px] sm:text-4xl lg:text-[54px]; }
+  /* Número gigante esmaecido ao fundo (01 a 06). */
+  .section-mark {
+    @apply pointer-events-none absolute top-8 right-4 text-[140px] leading-[0.8] font-bold tracking-[-0.06em] text-duck-ink/6 select-none lg:text-[300px];
+  }
+  /* No contato, o "06" fica embaixo, dentro do cartão. */
+  .section-mark.contact-mark { @apply top-auto -right-4 -bottom-6 text-duck-bg lg:-bottom-14 lg:text-[340px]; }
+  /* Foco do teclado sobre fundo escuro: vermelho mais claro. */
+  .on-dark :focus-visible { outline-color: var(--color-duck-red-dark); }
+  /* Item de lista com quadradinho vermelho. */
+  .square-item { @apply flex items-center gap-3 text-base font-semibold; }
+  .square-item::before { content: ""; @apply size-3 shrink-0 rounded-[3px] bg-duck-red; }
+
+  /* Palavra circulada: o SVG é esticado por cima da palavra. */
+  .circled { @apply relative inline-block; }
+  .circled svg {
+    @apply pointer-events-none absolute -top-[16%] -left-[6%] h-[132%] w-[112%] overflow-visible text-duck-red;
+  }
+
+  /* ---------- Topo: enfeites, pato e cartões ---------- */
+  .hero-mark {
+    @apply pointer-events-none absolute top-10 -right-10 text-[220px] leading-[0.8] font-bold tracking-[-0.06em] text-duck-ink/6 select-none lg:text-[520px];
+  }
+  .hero-curve { @apply pointer-events-none absolute inset-0 size-full text-duck-khaki; }
+  .hero-cards { @apply relative z-10 flex w-full max-w-130 items-start justify-center gap-1.5 px-1 sm:gap-2; }
+  .hero-card {
+    @apply flex min-w-0 flex-1 flex-col gap-2 rounded-2xl bg-duck-card p-2 shadow-duck sm:gap-3 sm:p-4;
+  }
+  .duck-float { animation: duck-float 5s ease-in-out infinite; }
 
   .nav-link {
-    @apply relative text-sm font-medium text-duck-muted transition-colors hover:text-white;
+    @apply relative text-sm font-medium text-duck-muted transition-colors hover:text-duck-ink;
   }
-  /* Link da seção atual: branco, com um traço cáqui embaixo. */
-  .nav-link[aria-current="true"] { @apply text-white; }
+  /* Link da seção atual: escuro, com um traço vermelho embaixo. */
+  .nav-link[aria-current="true"] { @apply text-duck-ink; }
   .nav-link[aria-current="true"]::after {
     content: "";
-    @apply absolute inset-x-0 -bottom-1.5 h-px bg-duck-khaki;
+    @apply absolute inset-x-0 -bottom-1.5 h-0.5 bg-duck-red;
   }
-  .mobile-link[aria-current="true"] { @apply text-duck-khaki-light; }
+  .mobile-link[aria-current="true"] { @apply text-duck-red-text; }
 
-  /* ---------- Sistemas: lista com check ---------- */
-  .check-list { @apply flex flex-col gap-3.5; }
-  .check-list li {
-    @apply flex items-center gap-3 text-[15px] text-[#E2DFD5];
-  }
-  /* O ícone de check vem do CSS (::before), para não repetir o SVG em cada item.
-     O SVG está embutido como "data URI" (o arquivo inteiro dentro da url). */
-  .check-list li::before {
-    content: "";
-    @apply size-4.5 shrink-0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Ccircle cx='9' cy='9' r='8' stroke='rgba(181,173,126,0.55)' stroke-width='1.2'/%3E%3Cpath d='M5.5 9.2l2.3 2.3 4.7-4.9' stroke='%23D6CE9C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
+  /* ---------- Sistemas: cartões ---------- */
+  .system-card { @apply flex h-full flex-col gap-5 rounded-[22px] bg-duck-card p-6.5; }
+  /* Destaque: contorno vermelho e, no computador, um pouco mais alto. */
+  .card-featured { @apply outline-3 -outline-offset-3 outline-duck-red lg:-translate-y-4; }
+  .pill { @apply rounded-full bg-duck-bg px-3.5 py-1.5 text-sm font-medium; }
 
-  /* ---------- Serviços: card, ícone, tags e link ---------- */
-  .service-card {
-    @apply flex h-full flex-col gap-4 rounded-[14px] border border-white/8 bg-duck-card p-8;
-  }
-  .service-icon {
-    @apply inline-flex size-11 items-center justify-center rounded-[10px] border border-white/12 bg-white/3 text-white;
-  }
-  .service-tag {
-    @apply rounded-md border border-white/8 bg-white/4 px-2.75 py-1.25 text-xs text-[#B3B0A5];
-  }
-  .more-link {
-    @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-sm font-semibold text-duck-soft;
-  }
+  /* Telinhas desenhadas só com CSS (decorativas). */
+  .mock { @apply overflow-hidden rounded-[18px] bg-duck-code; }
+  .mock-bar { @apply flex gap-2 border-b border-white/8 px-4 py-3; }
+  .mock-dot { @apply size-2.5 rounded-full bg-duck-red; }
+  .mock-dot:nth-child(2) { @apply bg-duck-khaki; }
+  .mock-dot:nth-child(3) { background-color: #3A3936; }
+  .mock-body { @apply h-37 p-4; }
+  .mock-line { @apply block h-3 rounded-md bg-white/16; }
+  .mock-row { @apply flex justify-between gap-2.5 rounded-lg bg-white/5 p-2.5; }
+  .mock-panel { @apply flex flex-col gap-2.5 rounded-[10px] bg-white/5 p-3; }
+  .mock-off { @apply bg-white/7; }
+  .mock-khaki { @apply bg-duck-khaki; }
+  .mock-red { @apply bg-duck-red; }
 
-  /* ---------- Diferenciais: card com ícone à esquerda ---------- */
-  .feature-card {
-    @apply flex h-full items-start gap-5 rounded-[14px] border border-white/8 bg-duck-card p-8;
-  }
-  .feature-icon {
-    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-white/12 text-duck-khaki-light;
-  }
+  /* ---------- Serviços: cartão, bloco do ícone, tags e link ---------- */
+  .service-card { @apply flex h-full flex-col gap-4 rounded-[22px] bg-duck-card p-7; }
+  .card-art { @apply flex h-32 items-center justify-center rounded-2xl bg-duck-code text-duck-khaki; }
+  /* .on-dark troca a cor do texto; aqui o ícone precisa continuar cáqui. */
+  .card-art svg { @apply text-duck-khaki; }
+  .service-tag { @apply rounded-md bg-duck-bg px-2.5 py-1.25 font-mono text-xs text-duck-muted; }
+  .more-link { @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-base font-bold text-duck-red-text hover:underline; }
 
-  /* ---------- Como trabalhamos: etapas ---------- */
-  .step {
-    @apply flex h-full flex-col items-start gap-4 pr-3;
+  /* ---------- Diferenciais: onda e linhas numeradas sobre fundo escuro ---------- */
+  .wave { @apply -mb-px block h-20 w-full lg:h-40; }
+  .feature-row {
+    @apply grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-3 border-t border-white/12 py-7
+           lg:grid-cols-[3.75rem_minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-x-8;
   }
+  /* Dentro de um bloco escuro, o rótulo e o número gigante mudam de cor. */
+  .on-dark .eyebrow { @apply text-duck-red-dark; }
+  .on-dark .section-mark { @apply text-white/6; }
+
+  /* ---------- Como trabalhamos: etapas em cartões ---------- */
+  .process-curve { @apply pointer-events-none absolute inset-x-0 top-1/4 h-3/4 w-full text-duck-khaki; }
+  .step { @apply flex h-full flex-col items-start gap-4.5 rounded-[22px] bg-duck-card p-8; }
   .step-number {
-    @apply inline-flex size-14 items-center justify-center rounded-full border border-duck-khaki/50
-           bg-duck-card text-[15px] font-bold shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
+    @apply inline-flex size-18 items-center justify-center rounded-full border-2 border-duck-khaki/50
+           bg-duck-code font-mono text-2xl shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
   }
 
-  /* ---------- Como trabalhamos: fluxo entre as etapas ---------- */
-  /* Um pulso de luz (rastro + cabeça brilhante) percorre a linha do 1º ao 3º
-     círculo. Cada círculo acende quando o pulso passa por ele: o pulso vai e volta
-     (01 → 02 → 03 → 02 → 01) num ciclo de 6s, 3s para cada sentido. */
-  .flow-pulse {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 120px;
-    height: 1px;
-    transform: translateX(-100%); /* a cabeça fica na posição `left`, o rastro vem atrás */
-    background: linear-gradient(to right, transparent, rgba(214, 206, 156, 0.9));
-    animation: flow-move 6s linear infinite;
-  }
-  .flow-pulse::after {            /* cabeça brilhante */
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: #D6CE9C;
-    box-shadow: 0 0 12px 3px rgba(181, 173, 126, 0.8);
-    transform: translateY(-50%);
-  }
-  /* Volta: o mesmo pulso, só que no sentido contrário (03 → 02 → 01).
-     O rastro fica à direita e a cabeça à esquerda. */
-  .flow-pulse-back {
-    transform: none;
-    background: linear-gradient(to left, transparent, rgba(214, 206, 156, 0.9));
-    animation-name: flow-move-back;
-  }
-  .flow-pulse-back::after { right: auto; left: 0; }
-
-  /* Ciclo de 6s: ida em 0-3s (01 → 02 → 03) e volta em 3-6s (03 → 02 → 01).
-     Cada círculo tem o seu próprio "keyframes" porque acende em momentos diferentes:
-     o 01 acende no começo, o 02 na ida (1,5s) e na volta (4,5s), o 03 no meio (3s). */
+  /* Os círculos acendem em sequência (01, 02, 03, 02, 01), num ciclo de 6s. */
+  /* Cada um tem o seu "keyframes" porque acende em momentos diferentes. */
   .step:nth-child(1) .step-number { animation: step-glow-1 6s ease-out infinite; }
   .step:nth-child(2) .step-number { animation: step-glow-2 6s ease-out infinite; }
   .step:nth-child(3) .step-number { animation: step-glow-3 6s ease-out infinite; }
@@ -178,72 +171,31 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   /* ---------- Atalho "Pular para o conteúdo" ---------- */
   /* Fica fora da tela e aparece no topo quando recebe foco (1º Tab da página). */
   .skip-link {
-    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-duck-bg focus:translate-y-0;
+    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-duck-ink px-4 py-2.5 text-sm font-semibold text-duck-bg focus:translate-y-0;
   }
 
   /* ---------- Menu do celular ---------- */
   .menu-toggle {
-    @apply inline-flex size-11 items-center justify-center rounded-lg border border-white/12 bg-white/4 text-white;
+    @apply inline-flex size-11 items-center justify-center rounded-lg border border-duck-ink/12 bg-duck-card text-duck-ink;
   }
   /* Troca ☰ por ✕ conforme o aria-expanded que o JS atualiza. */
   .menu-toggle[aria-expanded="true"] .menu-icon-open,
   .menu-toggle[aria-expanded="false"] .menu-icon-close { display: none; }
 
   .mobile-link {
-    @apply block border-b border-white/6 py-3.5 text-[15px] font-medium text-duck-soft transition-colors hover:text-white;
+    @apply block border-b border-duck-ink/8 py-3.5 text-[15px] font-medium text-duck-soft transition-colors hover:text-duck-ink;
   }
 
   /* ---------- Rodapé ---------- */
   .footer-title {
-    @apply pb-1 text-xs font-bold tracking-[0.14em];
+    @apply pb-1 font-mono text-xs tracking-[0.14em] text-duck-khaki;
   }
   .footer-link {
-    @apply self-start text-sm text-duck-muted transition-colors hover:text-white;
+    @apply self-start text-sm text-duck-muted transition-colors hover:text-duck-bg;
   }
 
-  /* ---------- Borda colorida animada dos cards ---------- */
-  /* Um pseudo-elemento (::before) desenha um anel de 1px por cima da borda do card.
-     O anel é um degradê cônico (cores em círculo) que gira devagar: vermelho,
-     amarelo, verde e cáqui, as mesmas cores das bolinhas das janelas de código. */
-  .card-border, .service-card, .feature-card {
-    position: relative;
-    transition: transform 0.25s ease;
-  }
-  .card-border:hover, .service-card:hover, .feature-card:hover {
-    transform: translateY(-4px);
-  }
-  /* Ícones dos cards acendem quando o mouse está no card. */
-  .service-icon, .feature-icon { transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease; }
-  .service-card:hover .service-icon, .feature-card:hover .feature-icon {
-    border-color: rgba(181, 173, 126, 0.6);
-    color: var(--color-duck-khaki-light);
-    background-color: rgba(181, 173, 126, 0.08);
-  }
-  .card-border::before, .service-card::before, .feature-card::before {
-    content: "";
-    position: absolute;
-    inset: -1px;                 /* cobre exatamente a borda de 1px do card */
-    border-radius: inherit;      /* acompanha o canto arredondado */
-    padding: 1px;                /* espessura do anel */
-    background: conic-gradient(from var(--card-angle),
-      #E5604F, #E8B93A, #5DB872, #B5AD7E, #E5604F);
-    opacity: 0;                  /* escondido até o mouse passar */
-    transition: opacity 0.3s ease;
-    pointer-events: none;        /* não atrapalha cliques nos botões */
-    /* A máscara recorta o miolo: sobra só a borda colorida. */
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    animation: card-spin 8s linear infinite;
-    animation-play-state: paused; /* só gira quando está visível */
-  }
-  /* Mostra o anel no hover ou quando um link/botão do card recebe foco (teclado). */
-  .card-border:hover::before, .service-card:hover::before, .feature-card:hover::before,
-  .card-border:focus-within::before, .service-card:focus-within::before, .feature-card:focus-within::before {
-    opacity: 0.8;
-    animation-play-state: running;
-  }
+  /* ---------- Cartões: sombra suave ---------- */
+  .card-border, .service-card { @apply shadow-duck; }
 
   /* ---------- Seções que surgem ao rolar (classes aplicadas por src/reveal.js) ---------- */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -277,22 +229,7 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .win-dot-green  { background-color: #5DB872; color: #5DB872; animation-delay: 0.6s; }
 }
 
-/* Pulso de ida (01 → 03): anda de 0% a 100% da linha na 1ª metade do ciclo (0-3s). */
-@keyframes flow-move {
-  0%   { left: 0;    opacity: 0; }
-  4%   { opacity: 1; }
-  46%  { opacity: 1; }
-  50%  { left: 100%; opacity: 0; }
-  100% { left: 100%; opacity: 0; }
-}
-/* Pulso de volta (03 → 01): fica escondido na 1ª metade e volta na 2ª (3-6s). */
-@keyframes flow-move-back {
-  0%, 50% { left: 100%; opacity: 0; }
-  54%     { opacity: 1; }
-  96%     { opacity: 1; }
-  100%    { left: 0;    opacity: 0; }
-}
-/* Círculo "acende" (ON) e volta ao normal (OFF). Cada um acende quando o pulso passa. */
+/* Círculo "acende" (ON) e volta ao normal (OFF). */
 @keyframes step-glow-1 {
   0%, 100% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
   12%, 90% { border-color: rgba(181, 173, 126, 0.5); transform: scale(1); box-shadow: 0 0 24px -6px rgba(181, 173, 126, 0.6); }
@@ -305,15 +242,6 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   0%, 40%, 62%, 100% { border-color: rgba(181, 173, 126, 0.5); transform: scale(1); box-shadow: 0 0 24px -6px rgba(181, 173, 126, 0.6); }
   50% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
 }
-
-/* @property ensina o navegador que --card-angle é um ângulo; sem isso ele não
-   conseguiria animar a variável (trataria como texto) e o anel não giraria. */
-@property --card-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes card-spin { to { --card-angle: 360deg; } }
 
 /* O brilho usa `currentColor`, ou seja, a própria cor da bolinha. */
 @keyframes win-dot {
@@ -331,13 +259,15 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 @keyframes arch-bar   { 0% { width: 0; } 70%, 100% { width: 100%; } }
 
 /* Quem pediu ao sistema "menos movimento" vê tudo parado (barra cheia). */
+@keyframes duck-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .duck-float { animation: none; }
   .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
   .win-dot { opacity: 1; }
-  .card-border, .service-card, .feature-card { transition: none; }
-  .card-border:hover, .service-card:hover, .feature-card:hover { transform: none; }
-  .flow-pulse, .step-number { animation: none; }
-  .flow-pulse { display: none; }
-  .card-border::before, .service-card::before, .feature-card::before { animation: none; }
+  .step:nth-child(n) .step-number { animation: none; }
   .arch-bar { width: 100%; }
 }
