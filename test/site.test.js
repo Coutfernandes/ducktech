@@ -50,6 +50,7 @@ test('as mensagens prontas continuam as mesmas', () => {
     'Gostaria de saber mais sobre manutenção e suporte.',
     'Tenho uma ideia e gostaria de começar um projeto.',
     'Gostaria de falar com a equipe.',
+    'Gostaria de começar um projeto com vocês.',
   ].map((text) => prefix + text).sort()
   assert.deepEqual(messages, expected)
 })
