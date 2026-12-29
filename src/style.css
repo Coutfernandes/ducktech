@@ -150,53 +150,16 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .on-dark .eyebrow { @apply text-duck-red-dark; }
   .on-dark .section-mark { @apply text-white/6; }
 
-  /* ---------- Como trabalhamos: etapas ---------- */
-  .step {
-    @apply flex h-full flex-col items-start gap-4 pr-3;
-  }
+  /* ---------- Como trabalhamos: etapas em cartões ---------- */
+  .process-curve { @apply pointer-events-none absolute inset-x-0 top-1/4 h-3/4 w-full text-duck-khaki; }
+  .step { @apply flex h-full flex-col items-start gap-4.5 rounded-[22px] bg-duck-card p-8; }
   .step-number {
-    @apply inline-flex size-14 items-center justify-center rounded-full border border-duck-khaki/50
-           bg-duck-card text-[15px] font-bold shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
+    @apply inline-flex size-18 items-center justify-center rounded-full border-2 border-duck-khaki/50
+           bg-duck-code font-mono text-2xl shadow-[0_0_24px_-6px_rgba(181,173,126,0.6)];
   }
 
-  /* ---------- Como trabalhamos: fluxo entre as etapas ---------- */
-  /* Um pulso de luz (rastro + cabeça brilhante) percorre a linha do 1º ao 3º
-     círculo. Cada círculo acende quando o pulso passa por ele: o pulso vai e volta
-     (01 → 02 → 03 → 02 → 01) num ciclo de 6s, 3s para cada sentido. */
-  .flow-pulse {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 120px;
-    height: 1px;
-    transform: translateX(-100%); /* a cabeça fica na posição `left`, o rastro vem atrás */
-    background: linear-gradient(to right, transparent, rgba(214, 206, 156, 0.9));
-    animation: flow-move 6s linear infinite;
-  }
-  .flow-pulse::after {            /* cabeça brilhante */
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: #D6CE9C;
-    box-shadow: 0 0 12px 3px rgba(181, 173, 126, 0.8);
-    transform: translateY(-50%);
-  }
-  /* Volta: o mesmo pulso, só que no sentido contrário (03 → 02 → 01).
-     O rastro fica à direita e a cabeça à esquerda. */
-  .flow-pulse-back {
-    transform: none;
-    background: linear-gradient(to left, transparent, rgba(214, 206, 156, 0.9));
-    animation-name: flow-move-back;
-  }
-  .flow-pulse-back::after { right: auto; left: 0; }
-
-  /* Ciclo de 6s: ida em 0-3s (01 → 02 → 03) e volta em 3-6s (03 → 02 → 01).
-     Cada círculo tem o seu próprio "keyframes" porque acende em momentos diferentes:
-     o 01 acende no começo, o 02 na ida (1,5s) e na volta (4,5s), o 03 no meio (3s). */
+  /* Os círculos acendem em sequência (01, 02, 03, 02, 01), num ciclo de 6s. */
+  /* Cada um tem o seu "keyframes" porque acende em momentos diferentes. */
   .step:nth-child(1) .step-number { animation: step-glow-1 6s ease-out infinite; }
   .step:nth-child(2) .step-number { animation: step-glow-2 6s ease-out infinite; }
   .step:nth-child(3) .step-number { animation: step-glow-3 6s ease-out infinite; }
@@ -262,22 +225,7 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .win-dot-green  { background-color: #5DB872; color: #5DB872; animation-delay: 0.6s; }
 }
 
-/* Pulso de ida (01 → 03): anda de 0% a 100% da linha na 1ª metade do ciclo (0-3s). */
-@keyframes flow-move {
-  0%   { left: 0;    opacity: 0; }
-  4%   { opacity: 1; }
-  46%  { opacity: 1; }
-  50%  { left: 100%; opacity: 0; }
-  100% { left: 100%; opacity: 0; }
-}
-/* Pulso de volta (03 → 01): fica escondido na 1ª metade e volta na 2ª (3-6s). */
-@keyframes flow-move-back {
-  0%, 50% { left: 100%; opacity: 0; }
-  54%     { opacity: 1; }
-  96%     { opacity: 1; }
-  100%    { left: 0;    opacity: 0; }
-}
-/* Círculo "acende" (ON) e volta ao normal (OFF). Cada um acende quando o pulso passa. */
+/* Círculo "acende" (ON) e volta ao normal (OFF). */
 @keyframes step-glow-1 {
   0%, 100% { border-color: #D6CE9C; transform: scale(1.1); box-shadow: 0 0 34px 2px rgba(181, 173, 126, 0.85); }
   12%, 90% { border-color: rgba(181, 173, 126, 0.5); transform: scale(1); box-shadow: 0 0 24px -6px rgba(181, 173, 126, 0.6); }
@@ -316,7 +264,6 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .duck-float { animation: none; }
   .arch-node, .arch-flow, .arch-pulse, .arch-bar, .win-dot { animation: none; }
   .win-dot { opacity: 1; }
-  .flow-pulse, .step-number { animation: none; }
-  .flow-pulse { display: none; }
+  .step:nth-child(n) .step-number { animation: none; }
   .arch-bar { width: 100%; }
 }

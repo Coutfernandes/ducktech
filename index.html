@@ -580,46 +580,55 @@
     </section>
 
     <!-- ========== COMO TRABALHAMOS ========== -->
-    <section id="como-funciona" class="mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
-      <div class="mb-16 flex max-w-180 flex-col gap-4">
-        <span class="text-xs font-semibold tracking-[0.16em] text-duck-red-text">COMO TRABALHAMOS</span>
-        <h2 class="text-[28px] leading-[1.2] font-bold tracking-tight lg:text-[34px]">
-          Do briefing ao lançamento, com você em cada etapa.
-        </h2>
-        <p class="text-[17px] leading-[1.65] text-duck-muted">
-          Um processo claro, transparente e sem surpresas — do primeiro contato à evolução contínua
-          do seu produto digital.
-        </p>
-      </div>
+    <section id="como-funciona" class="relative scroll-mt-18 overflow-hidden">
+      <!-- Curva cáqui passando atrás dos cartões (decorativa) -->
+      <svg class="process-curve" viewBox="0 0 1440 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M-40 420C320 180 900 640 1480 300" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      </svg>
 
-      <div class="relative">
-        <!-- Linha que liga o centro do 1º círculo ao centro do 3º (só no desktop).
-             left-7 = 28px = metade do círculo de 56px.
-             right: a 3ª coluna ocupa 1/3 da largura menos parte do gap;
-             a conta "33.33% - 49px" cai exatamente no centro do 3º círculo. -->
-        <div class="absolute top-7 left-7 hidden h-px bg-linear-to-r from-duck-ink/5 via-duck-khaki to-duck-ink/5 lg:right-[calc(33.333%-49px)] lg:block" aria-hidden="true">
-          <!-- Pulso de luz que viaja pela linha (animação .flow-pulse no style.css) -->
-          <span class="flow-pulse"></span>
-          <span class="flow-pulse flow-pulse-back"></span>
+      <div class="relative mx-auto max-w-310 px-6 pt-24 pb-12">
+        <span class="section-mark" aria-hidden="true">05</span>
+
+        <div class="relative mb-16 flex flex-col gap-5">
+          <span class="eyebrow">COMO TRABALHAMOS</span>
+          <div class="flex gap-4 lg:gap-6">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2 class="title-split section-title">
+              <span class="block font-bold">Do briefing ao lançamento,</span>
+              <span class="block font-light">com você em cada etapa.</span>
+            </h2>
+          </div>
+          <p class="max-w-140 text-lg leading-[1.65] text-duck-muted">
+            Um processo claro, transparente e sem surpresas — do primeiro contato à evolução contínua
+            do seu produto digital.
+          </p>
         </div>
 
-        <ol class="relative grid gap-8 lg:grid-cols-3">
-          <li class="step">
-            <span class="step-number" aria-hidden="true">01</span>
-            <h3 class="mt-2 text-xl font-semibold">Briefing e descoberta</h3>
-            <p class="max-w-85 text-[15px] leading-[1.7] text-duck-muted">Entendemos o seu negócio, o público e os objetivos do projeto para definir a melhor estratégia digital.</p>
+        <ol class="relative grid gap-7 lg:grid-cols-3">
+          <li class="card-border step lg:-rotate-[1.5deg]">
+            <span class="step-number on-dark" aria-hidden="true"><span class="text-duck-khaki">01</span></span>
+            <h3 class="text-[26px] leading-tight font-bold">Briefing e descoberta</h3>
+            <p class="text-base leading-[1.6] text-duck-muted">Entendemos o seu negócio, o público e os objetivos do projeto para definir a melhor estratégia digital.</p>
           </li>
-          <li class="step">
-            <span class="step-number" aria-hidden="true">02</span>
-            <h3 class="mt-2 text-xl font-semibold">Design e desenvolvimento</h3>
-            <p class="max-w-85 text-[15px] leading-[1.7] text-duck-muted">Criamos a identidade visual e desenvolvemos a solução com foco em performance, usabilidade e escalabilidade.</p>
+          <li class="card-border step">
+            <span class="step-number on-dark" aria-hidden="true"><span class="text-duck-khaki">02</span></span>
+            <h3 class="text-[26px] leading-tight font-bold">Design e desenvolvimento</h3>
+            <p class="text-base leading-[1.6] text-duck-muted">Criamos a identidade visual e desenvolvemos a solução com foco em performance, usabilidade e escalabilidade.</p>
           </li>
-          <li class="step">
-            <span class="step-number" aria-hidden="true">03</span>
-            <h3 class="mt-2 text-xl font-semibold">Entrega e suporte</h3>
-            <p class="max-w-85 text-[15px] leading-[1.7] text-duck-muted">Publicamos o projeto, acompanhamos os resultados e oferecemos suporte contínuo para evoluir a aplicação.</p>
+          <li class="card-border step lg:rotate-[1.5deg]">
+            <span class="step-number on-dark" aria-hidden="true"><span class="text-duck-khaki">03</span></span>
+            <h3 class="text-[26px] leading-tight font-bold">Entrega e suporte</h3>
+            <p class="text-base leading-[1.6] text-duck-muted">Publicamos o projeto, acompanhamos os resultados e oferecemos suporte contínuo para evoluir a aplicação.</p>
           </li>
         </ol>
+
+        <div class="relative mt-14">
+          <a class="btn btn-primary btn-lg" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+             data-wa="Olá, equipe Duck Tech! Gostaria de começar um projeto com vocês.">
+            Começar um projeto
+            <svg width="26" height="14" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h34M28 3l8 7-8 7"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
