@@ -632,60 +632,53 @@
       </div>
     </section>
 
-    <!-- ========== CONTATO (card estilo janela de código) ========== -->
-    <section id="contato" class="mx-auto max-w-310 scroll-mt-18 px-6 py-20">
-      <div class="mx-auto max-w-260 overflow-hidden rounded-2xl border border-duck-ink/8 bg-duck-card">
-        <!-- Barra da janela -->
-        <div class="flex items-center gap-1.5 border-b border-duck-ink/6 px-4.5 py-3" aria-hidden="true">
-          <span class="win-dot win-dot-red size-2.25 rounded-full"></span>
-          <span class="win-dot win-dot-yellow size-2.25 rounded-full"></span>
-          <span class="win-dot win-dot-green size-2.25 rounded-full"></span>
-          <span class="ml-2.5 font-mono text-xs text-duck-muted">duck-tech / contato.ts</span>
-        </div>
+    <!-- ========== CONTATO ========== -->
+    <section id="contato" class="mx-auto max-w-310 scroll-mt-18 px-6 py-24">
+      <div class="relative overflow-hidden rounded-[22px] bg-duck-card px-6 py-12 shadow-duck sm:px-12 lg:p-16">
+        <span class="section-mark contact-mark" aria-hidden="true">06</span>
 
-        <!-- Corpo: texto -->
-        <div class="grid items-center gap-8 px-6 py-10 sm:px-12 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
-          <div class="flex flex-col gap-4.5">
-            <h2 class="text-[28px] leading-[1.2] font-bold tracking-tight lg:text-[34px]">
-              Sua próxima ideia merece sair do papel.
+        <div class="relative flex flex-col items-start gap-7">
+          <div class="flex gap-4 lg:gap-6">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2 class="title-split section-title">
+              <span class="block font-bold">Sua próxima <span class="circled">ideia<svg viewBox="0 0 300 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M150 8C60 6 6 30 10 62C14 96 90 114 170 110C250 106 296 84 292 54C288 22 220 6 120 14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></span>
+              <span class="block font-light">merece sair do papel.</span>
             </h2>
-            <p class="max-w-140 text-[17px] leading-[1.65] text-duck-muted">
-              Vamos construir juntos uma solução digital para transformar seu negócio? Conte o que você
-              precisa e retornamos com uma proposta.
-            </p>
           </div>
-
-          <!-- Ações: coluna da direita no desktop, abaixo do texto no celular -->
-          <div class="flex flex-col gap-4 lg:border-l lg:border-duck-ink/8 lg:pl-12">
-            <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
-              <a class="btn btn-primary" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
-                 data-wa="Olá, equipe Duck Tech! Tenho uma ideia e gostaria de começar um projeto.">
-                Começar um projeto
-              </a>
-              <a class="btn btn-secondary" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
-                 data-wa="Olá, equipe Duck Tech! Gostaria de falar com a equipe.">
-                Falar com a equipe
-              </a>
-            </div>
-            <a class="inline-flex items-center gap-2 self-start font-mono text-[13px] text-duck-muted transition-colors hover:text-duck-ink"
-               href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+          <p class="max-w-140 text-lg leading-[1.65] text-duck-muted">
+            Vamos construir juntos uma solução digital para transformar seu negócio? Conte o que você
+            precisa e retornamos com uma proposta.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <a class="btn btn-primary btn-lg" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+               data-wa="Olá, equipe Duck Tech! Tenho uma ideia e gostaria de começar um projeto.">
+              Começar um projeto
+              <svg width="26" height="14" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h34M28 3l8 7-8 7"/></svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://wa.me/5592991902330" target="_blank" rel="noopener"
                data-wa="Olá, equipe Duck Tech! Gostaria de falar com a equipe.">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 2.5h2l1 3-1.5 1a8 8 0 0 0 4.5 4.5l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A11 11 0 0 1 2 4a1.5 1.5 0 0 1 1.5-1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-              <span><span class="text-duck-red-text">contato</span>: (92) 99190-2330</span>
+              Falar com a equipe
+              <svg width="26" height="14" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h34M28 3l8 7-8 7"/></svg>
             </a>
           </div>
+          <a class="inline-flex items-center gap-2 self-start font-mono text-sm whitespace-nowrap sm:text-base text-duck-muted transition-colors hover:text-duck-ink"
+             href="https://wa.me/5592991902330" target="_blank" rel="noopener"
+             data-wa="Olá, equipe Duck Tech! Gostaria de falar com a equipe.">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 2.5h2l1 3-1.5 1a8 8 0 0 0 4.5 4.5l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A11 11 0 0 1 2 4a1.5 1.5 0 0 1 1.5-1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            <span><span class="text-duck-red-text">contato</span>: (92) 99190-2330</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ========== RODAPÉ ========== -->
-  <footer class="border-t border-duck-ink/6">
+  <footer class="on-dark bg-duck-code">
     <div class="mx-auto grid max-w-310 gap-10 px-6 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div class="flex flex-col gap-4">
         <a href="#inicio" class="flex items-center gap-2.5 self-start">
           <img src="/img/duck-head.png" alt="" class="size-10" />
-          <span class="text-[15px] font-extrabold tracking-[0.12em]">DUCK <span class="text-duck-red-text">TECH</span></span>
+          <span class="text-[15px] font-extrabold tracking-[0.12em]">DUCK <span class="text-duck-red-dark">TECH</span></span>
         </a>
         <p class="max-w-75 text-sm leading-[1.7] text-duck-muted">
           Transformamos ideias em soluções digitais. Sites, plataformas e sistemas web com estratégia,
@@ -720,7 +713,7 @@
       </div>
     </div>
 
-    <div class="mx-auto flex max-w-310 flex-wrap justify-between gap-4 border-t border-duck-ink/6 p-6 text-[13px] text-duck-muted">
+    <div class="mx-auto flex max-w-310 flex-wrap justify-between gap-4 border-t border-white/10 p-6 text-[13px] text-duck-muted">
       <span>© 2026 Duck Tech. Todos os direitos reservados.</span>
       <span>Feito com tecnologia e identidade.</span>
     </div>

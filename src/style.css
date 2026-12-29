@@ -80,6 +80,10 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .section-mark {
     @apply pointer-events-none absolute top-8 right-4 text-[140px] leading-[0.8] font-bold tracking-[-0.06em] text-duck-ink/6 select-none lg:text-[300px];
   }
+  /* No contato, o "06" fica embaixo, dentro do cartão. */
+  .section-mark.contact-mark { @apply top-auto -right-4 -bottom-6 text-duck-bg lg:-bottom-14 lg:text-[340px]; }
+  /* Foco do teclado sobre fundo escuro: vermelho mais claro. */
+  .on-dark :focus-visible { outline-color: var(--color-duck-red-dark); }
   /* Item de lista com quadradinho vermelho. */
   .square-item { @apply flex items-center gap-3 text-base font-semibold; }
   .square-item::before { content: ""; @apply size-3 shrink-0 rounded-[3px] bg-duck-red; }
@@ -184,10 +188,10 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
 
   /* ---------- Rodapé ---------- */
   .footer-title {
-    @apply pb-1 text-xs font-bold tracking-[0.14em];
+    @apply pb-1 font-mono text-xs tracking-[0.14em] text-duck-khaki;
   }
   .footer-link {
-    @apply self-start text-sm text-duck-muted transition-colors hover:text-duck-ink;
+    @apply self-start text-sm text-duck-muted transition-colors hover:text-duck-bg;
   }
 
   /* ---------- Cartões: sombra suave ---------- */
