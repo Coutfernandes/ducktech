@@ -527,65 +527,55 @@
     </section>
 
     <!-- ========== DIFERENCIAIS ========== -->
-    <section id="diferenciais" class="mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
-      <div class="mb-10 flex max-w-180 flex-col gap-4">
-        <span class="text-xs font-semibold tracking-[0.16em] text-duck-red-text">DIFERENCIAIS</span>
-        <h2 class="text-[28px] leading-[1.2] font-bold tracking-tight lg:text-[34px]">
-          Por que escolher a Duck Tech?
-        </h2>
-        <p class="text-[17px] leading-[1.65] text-duck-muted">
-          Unimos visão de negócio, design e engenharia para entregar produtos digitais que realmente
-          geram resultado — não apenas sites bonitos.
-        </p>
-      </div>
+    <section id="diferenciais" class="scroll-mt-18 pt-16">
+      <!-- Onda do topo: preenchimento escuro e uma linha cáqui (decorativa) -->
+      <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path class="fill-duck-code" d="M0 110C360 0 760 200 1440 40V160H0Z"/>
+        <path class="fill-none stroke-duck-khaki" stroke-width="2.5" vector-effect="non-scaling-stroke" d="M0 70C380-30 780 160 1440 10"/>
+      </svg>
 
-      <!-- Faixa "Nosso compromisso": empilha no celular, lado a lado no desktop -->
-      <div class="mb-5 flex flex-col items-start gap-3 rounded-xl border border-duck-ink/10 bg-duck-ink/2 px-7 py-6 lg:flex-row lg:items-center lg:gap-6">
-        <span class="shrink-0 text-xs font-bold tracking-[0.16em]">NOSSO COMPROMISSO</span>
-        <span class="hidden w-px self-stretch bg-duck-ink/10 lg:block" aria-hidden="true"></span>
-        <p class="text-base leading-[1.6] text-duck-soft">
-          Entregar tecnologia que funciona, design que diferencia e uma parceria que acompanha o
-          crescimento do seu negócio.
-        </p>
-      </div>
+      <div class="on-dark bg-duck-code">
+        <div class="relative mx-auto max-w-310 px-6 pt-16 pb-24">
+          <span class="section-mark" aria-hidden="true">04</span>
 
-      <div class="grid gap-5 lg:grid-cols-2">
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17l3.5-1 9-9-2.5-2.5-9 9zM12 6l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text-xl font-semibold">Design sob medida</h3>
-            <p class="text-[15px] leading-[1.7] text-duck-muted">Cada projeto é único. Criamos interfaces com personalidade, alinhadas à identidade da sua marca — sem templates genéricos.</p>
+          <div class="relative mb-14 flex flex-col gap-5">
+            <span class="eyebrow">DIFERENCIAIS</span>
+            <div class="flex gap-4 lg:gap-6">
+              <span class="title-bar" aria-hidden="true"></span>
+              <h2 class="title-split section-title">
+                <span class="block font-bold">Por que escolher</span>
+                <span class="block font-light">a Duck Tech?</span>
+              </h2>
+            </div>
+            <p class="max-w-140 text-lg leading-[1.65] text-duck-muted">
+              Unimos visão de negócio, design e engenharia para entregar produtos digitais que realmente
+              geram resultado — não apenas sites bonitos.
+            </p>
           </div>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 15l4.5-4.5 3 3L17 7M12.5 7H17v4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text-xl font-semibold">Performance e escalabilidade</h3>
-            <p class="text-[15px] leading-[1.7] text-duck-muted">Código otimizado, boas práticas e arquitetura preparada para crescer junto com o seu negócio.</p>
+
+          <div class="relative border-b border-white/12">
+            <article class="feature-row">
+              <span class="font-mono text-base text-duck-red-dark">01</span>
+              <h3 class="text-2xl font-semibold tracking-[-0.01em] lg:text-3xl">Design sob medida</h3>
+              <p class="col-start-2 text-base leading-[1.6] text-duck-muted lg:col-start-3">Cada projeto é único. Criamos interfaces com personalidade, alinhadas à identidade da sua marca — sem templates genéricos.</p>
+            </article>
+            <article class="feature-row">
+              <span class="font-mono text-base text-duck-red-dark">02</span>
+              <h3 class="text-2xl font-semibold tracking-[-0.01em] lg:text-3xl">Performance e escalabilidade</h3>
+              <p class="col-start-2 text-base leading-[1.6] text-duck-muted lg:col-start-3">Código otimizado, boas práticas e arquitetura preparada para crescer junto com o seu negócio.</p>
+            </article>
+            <article class="feature-row">
+              <span class="font-mono text-base text-duck-red-dark">03</span>
+              <h3 class="text-2xl font-semibold tracking-[-0.01em] lg:text-3xl">Comunicação direta</h3>
+              <p class="col-start-2 text-base leading-[1.6] text-duck-muted lg:col-start-3">Você fala direto com quem desenvolve. Processo transparente, prazos claros e acompanhamento em cada etapa.</p>
+            </article>
+            <article class="feature-row">
+              <span class="font-mono text-base text-duck-red-dark">04</span>
+              <h3 class="text-2xl font-semibold tracking-[-0.01em] lg:text-3xl">Suporte contínuo</h3>
+              <p class="col-start-2 text-base leading-[1.6] text-duck-muted lg:col-start-3">Não abandonamos o projeto após o lançamento. Acompanhamento técnico e evolução constante da sua aplicação.</p>
+            </article>
           </div>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text-xl font-semibold">Comunicação direta</h3>
-            <p class="text-[15px] leading-[1.7] text-duck-muted">Você fala direto com quem desenvolve. Processo transparente, prazos claros e acompanhamento em cada etapa.</p>
-          </div>
-        </article>
-        <article class="feature-card">
-          <span class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <div class="flex flex-col gap-2.5">
-            <h3 class="text-xl font-semibold">Suporte contínuo</h3>
-            <p class="text-[15px] leading-[1.7] text-duck-muted">Não abandonamos o projeto após o lançamento. Acompanhamento técnico e evolução constante da sua aplicação.</p>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
