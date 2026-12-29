@@ -418,28 +418,35 @@
     </section>
 
     <!-- ========== SERVIÇOS ========== -->
-    <section id="servicos" class="mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
-      <div class="mb-14 flex max-w-180 flex-col gap-4">
-        <span class="text-xs font-semibold tracking-[0.16em] text-duck-red-text">SERVIÇOS</span>
-        <h2 class="text-[28px] leading-[1.2] font-bold tracking-tight lg:text-[34px]">
-          Transformamos necessidades em soluções digitais.
-        </h2>
-        <p class="text-[17px] leading-[1.65] text-duck-muted">
+    <section id="servicos" class="relative mx-auto max-w-310 scroll-mt-18 px-6 pt-24 pb-12">
+      <span class="section-mark" aria-hidden="true">03</span>
+
+      <div class="relative mb-16 flex flex-col gap-5">
+        <span class="eyebrow">SERVIÇOS</span>
+        <div class="flex gap-4 lg:gap-6">
+          <span class="title-bar" aria-hidden="true"></span>
+          <h2 class="title-split section-title">
+            <span class="block font-bold">Transformamos necessidades</span>
+            <span class="block font-light">em soluções digitais.</span>
+          </h2>
+        </div>
+        <p class="max-w-140 text-lg leading-[1.65] text-duck-muted">
           Da primeira ideia ao produto final, desenvolvemos soluções para fortalecer sua presença digital.
         </p>
       </div>
 
-      <div class="grid gap-5 lg:grid-cols-2">
+      <div class="relative grid gap-5.5 sm:grid-cols-2 xl:grid-cols-4">
         <!-- 01 -->
         <article class="service-card">
           <div class="flex items-center justify-between">
-            <span class="service-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 4.5h15v11h-15zM2.5 7.5h15M5 6h.01M7 6h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="text-[13px] font-semibold text-duck-muted">01</span>
+            <span class="card-number text-3xl font-bold">01</span>
+            <span class="h-1.5 w-9 rounded-full bg-duck-red" aria-hidden="true"></span>
           </div>
-          <h3 class="text-[21px] font-semibold">Sites institucionais e Landing Pages</h3>
-          <p class="text-[15px] leading-[1.7] text-duck-muted">Desenvolvimento de sites profissionais e páginas estratégicas para apresentar marcas, produtos e serviços com clareza e impacto.</p>
+          <div class="card-art on-dark" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="20" width="64" height="44" rx="5"/><path d="M38 80h24M50 64v16"/></svg>
+          </div>
+          <h3 class="text-[22px] leading-tight font-bold">Sites institucionais e Landing Pages</h3>
+          <p class="text-[15px] leading-[1.6] text-duck-muted">Desenvolvimento de sites profissionais e páginas estratégicas para apresentar marcas, produtos e serviços com clareza e impacto.</p>
           <ul class="flex flex-wrap gap-2">
             <li class="service-tag">Institucional</li>
             <li class="service-tag">Landing Page</li>
@@ -454,13 +461,14 @@
         <!-- 02 -->
         <article class="service-card">
           <div class="flex items-center justify-between">
-            <span class="service-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="text-[13px] font-semibold text-duck-muted">02</span>
+            <span class="card-number text-3xl font-bold">02</span>
+            <span class="h-1.5 w-9 rounded-full bg-duck-red" aria-hidden="true"></span>
           </div>
-          <h3 class="text-[21px] font-semibold">Plataformas Web e SaaS</h3>
-          <p class="text-[15px] leading-[1.7] text-duck-muted">Criação de plataformas digitais e aplicações web escaláveis para diferentes modelos de negócio, com arquitetura pensada para crescer.</p>
+          <div class="card-art on-dark" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="20" width="24" height="24" rx="3"/><rect x="56" y="20" width="24" height="24" rx="3"/><rect x="38" y="56" width="24" height="24" rx="3"/><path d="M44 32h12M32 44v24h6M68 44v24h-6"/></svg>
+          </div>
+          <h3 class="text-[22px] leading-tight font-bold">Plataformas Web e SaaS</h3>
+          <p class="text-[15px] leading-[1.6] text-duck-muted">Criação de plataformas digitais e aplicações web escaláveis para diferentes modelos de negócio, com arquitetura pensada para crescer.</p>
           <ul class="flex flex-wrap gap-2">
             <li class="service-tag">SaaS</li>
             <li class="service-tag">Dashboard</li>
@@ -475,13 +483,14 @@
         <!-- 03 -->
         <article class="service-card">
           <div class="flex items-center justify-between">
-            <span class="service-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4M11 4l-2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="text-[13px] font-semibold text-duck-muted">03</span>
+            <span class="card-number text-3xl font-bold">03</span>
+            <span class="h-1.5 w-9 rounded-full bg-duck-red" aria-hidden="true"></span>
           </div>
-          <h3 class="text-[21px] font-semibold">Sistemas Web Personalizados</h3>
-          <p class="text-[15px] leading-[1.7] text-duck-muted">Sistemas desenvolvidos sob medida para otimizar processos, organizar informações e facilitar a gestão do seu negócio.</p>
+          <div class="card-art on-dark" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 30 20 50l18 20M62 30l18 20-18 20"/></svg>
+          </div>
+          <h3 class="text-[22px] leading-tight font-bold">Sistemas Web Personalizados</h3>
+          <p class="text-[15px] leading-[1.6] text-duck-muted">Sistemas desenvolvidos sob medida para otimizar processos, organizar informações e facilitar a gestão do seu negócio.</p>
           <ul class="flex flex-wrap gap-2">
             <li class="service-tag">Sob medida</li>
             <li class="service-tag">Automação</li>
@@ -496,13 +505,14 @@
         <!-- 04 -->
         <article class="service-card">
           <div class="flex items-center justify-between">
-            <span class="service-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5zM7.5 10l1.8 1.8L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="text-[13px] font-semibold text-duck-muted">04</span>
+            <span class="card-number text-3xl font-bold">04</span>
+            <span class="h-1.5 w-9 rounded-full bg-duck-red" aria-hidden="true"></span>
           </div>
-          <h3 class="text-[21px] font-semibold">Manutenção e Suporte</h3>
-          <p class="text-[15px] leading-[1.7] text-duck-muted">Acompanhamento técnico, atualizações, melhorias e manutenção contínua de aplicações web para manter tudo funcionando.</p>
+          <div class="card-art on-dark" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 18l26 10v20c0 16-12 28-26 34-14-6-26-18-26-34V28zM38 50l9 9 16-17"/></svg>
+          </div>
+          <h3 class="text-[22px] leading-tight font-bold">Manutenção e Suporte</h3>
+          <p class="text-[15px] leading-[1.6] text-duck-muted">Acompanhamento técnico, atualizações, melhorias e manutenção contínua de aplicações web para manter tudo funcionando.</p>
           <ul class="flex flex-wrap gap-2">
             <li class="service-tag">Suporte</li>
             <li class="service-tag">Atualizações</li>

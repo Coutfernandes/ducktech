@@ -132,19 +132,13 @@ header { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
   .mock-khaki { @apply bg-duck-khaki; }
   .mock-red { @apply bg-duck-red; }
 
-  /* ---------- Serviços: card, ícone, tags e link ---------- */
-  .service-card {
-    @apply flex h-full flex-col gap-4 rounded-[14px] border border-duck-ink/8 bg-duck-card p-8;
-  }
-  .service-icon {
-    @apply inline-flex size-11 items-center justify-center rounded-[10px] border border-duck-ink/12 bg-duck-ink/3 text-duck-ink;
-  }
-  .service-tag {
-    @apply rounded-md border border-duck-ink/8 bg-duck-bg px-2.75 py-1.25 text-xs text-duck-muted;
-  }
-  .more-link {
-    @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-sm font-semibold text-duck-soft;
-  }
+  /* ---------- Serviços: cartão, bloco do ícone, tags e link ---------- */
+  .service-card { @apply flex h-full flex-col gap-4 rounded-[22px] bg-duck-card p-7; }
+  .card-art { @apply flex h-32 items-center justify-center rounded-2xl bg-duck-code text-duck-khaki; }
+  /* .on-dark troca a cor do texto; aqui o ícone precisa continuar cáqui. */
+  .card-art svg { @apply text-duck-khaki; }
+  .service-tag { @apply rounded-md bg-duck-bg px-2.5 py-1.25 font-mono text-xs text-duck-muted; }
+  .more-link { @apply mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-base font-bold text-duck-red-text hover:underline; }
 
   /* ---------- Diferenciais: card com ícone à esquerda ---------- */
   .feature-card {
