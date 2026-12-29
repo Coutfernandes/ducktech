@@ -3,7 +3,7 @@
 Landing page da **Duck Tech**, empresa de sites, plataformas e sistemas web fundada em 2026 por Matheus Fernandes e Marcos Fernandes.
 Stack: **Vite (template vanilla) + Tailwind CSS v4 (`@tailwindcss/vite`) + JavaScript puro**. Sem React, sem outras bibliotecas sem pedir antes.
 
-**Em andamento:** refatoração do estilo escuro para o **estilo claro**. A referência visual é `docs/prototipo-site-claro.html` (desktop, 1440px). É só referência: **não copie o arquivo para produção**, aplique o estilo na estrutura do projeto. O protótipo antigo (`docs/prototipo-duck-tech.html`) fica apenas como histórico.
+**Estilo claro:** aplicado na branch `develop` (F01 a F12); falta publicar (`develop → main`). A referência visual é `docs/prototipo-site-claro.html` (desktop, 1440px). É só referência: **não copie o arquivo para produção**. O protótipo antigo (`docs/prototipo-duck-tech.html`) fica apenas como histórico.
 
 ## Como trabalhar comigo (obrigatório)
 
@@ -72,6 +72,17 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 - Linha curva cáqui, palavra circulada e cartões brancos com sombra suave.
 - Diferenciais: faixa escura com onda no topo, **sem** o bloco "Nosso compromisso".
 
+## Diferenças em relação ao protótipo
+
+De propósito:
+- Textos atuais do site no lugar dos textos do protótipo.
+- Vermelho mais escuro em texto e botões (contraste).
+- Menu do celular, "Pular para o conteúdo", mapa animado e janela de código continuam.
+- Efeitos de hover dos cartões e a linha com pulso em "Como funciona" saíram.
+
+Fora até confirmação:
+- Cargos dos fundadores, selo "DESTAQUE", rótulos das telinhas, balões de conversa, Instagram e cidade.
+
 ## Regras
 
 - **Manter os textos atuais** do site, mesmo onde o protótipo traz outros.
@@ -98,4 +109,4 @@ O protótipo usa `#E0443A` em tudo, mas ele não atinge o contraste mínimo em t
 - [x] **F09** Diferenciais
 - [x] **F10** Como funciona
 - [x] **F11** Contato e rodapé
-- [ ] **F12** Revisão final (responsivo, acessibilidade, documentação, versão das GitHub Actions)
+- [x] **F12** Revisão final (responsivo, acessibilidade, documentação, versão das GitHub Actions)
